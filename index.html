@@ -10,6 +10,14 @@
 <meta property="og:image" content="https://img.zid.store/img/fit=scale-down,width=600/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg">
 <meta name="theme-color" content="#1f6f3f">
 <link rel="preconnect" href="https://img.zid.store">
+<!-- GA4 (the store's property). GA only: no ad pixels on this domain. Linker keeps the same user when they continue to elhekmaonline.com. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L2VVN08EVT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-L2VVN08EVT', { linker: { domains: ['elhekmaonline.com'] }, page_title: 'مجلة الحكمة (مستقلة)', content_group: 'magazine_standalone' });
+</script>
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#f7f8f7;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;color:#1f2a24}
@@ -25,6 +33,6 @@
   <main><div data-hkm-magazine><p class="boot">جاري تحميل المجلة…</p></div></main>
   <footer>عطارة الحكمة · <a href="https://elhekmaonline.com/pages/stores">فروعنا</a></footer>
   <script>window.HKM_DATA_URL = 'data/current.json';</script>
-  <script src="dist/magazine.js?v=5"></script>
+  <script src="dist/magazine.js?v=6"></script>
 </body>
 </html>

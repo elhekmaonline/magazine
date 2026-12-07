@@ -13,7 +13,28 @@
   var C = { green: '#1f6f3f', green2: '#e8f3ec', pink: '#d1146f', pink2: '#fde7f2', ink: '#1f2a24', mute: '#66756e', line: '#ece3e8', bg: '#faf6f8' };
   var dl = window.gtmDataLayer = window.gtmDataLayer || [];   // GTM on elhekmaonline.com listens on gtmDataLayer
   var ED = null;
-  function track(ev, p) { try { var o = { event: ev, magazine: 'elhekma-magazine', magazine_edition: ED && ED.id }; for (var k in p) o[k] = p[k]; dl.push(o); } catch (x) {} }
+  // ON_STORE: embedded on elhekmaonline.com (GTM reads gtmDataLayer). Otherwise standalone (QR / WhatsApp / app links):
+  // events go straight to GA4 through gtag (index.html loads it), and every product link carries UTMs.
+  var ON_STORE = /(^|\.)elhekmaonline\.com$/.test(location.hostname);
+  var QS = new URLSearchParams(location.search);
+  var ENTRY = { source: QS.get('utm_source') || (document.referrer ? 'referral' : 'direct'), medium: QS.get('utm_medium') || (QS.get('utm_source') ? '' : 'none'), campaign: QS.get('utm_campaign') || 'magazine' };
+  function send(ev, o) {
+    dl.push(o);
+    if (!ON_STORE && typeof window.gtag === 'function') { var g = {}; for (var k in o) if (k !== 'event') g[k] = o[k]; window.gtag('event', ev, g); }
+  }
+  function track(ev, p) {
+    try {
+      var o = { event: ev, magazine: 'elhekma-magazine', magazine_edition: ED && ED.id, magazine_host: ON_STORE ? 'store' : 'standalone', magazine_entry_source: ENTRY.source, magazine_entry_medium: ENTRY.medium };
+      for (var k in p) o[k] = p[k];
+      send(ev, o);
+      if (ev === 'select_promotion') { var c = {}; for (var j in o) c[j] = o[j]; c.event = 'magazine_product_click'; send('magazine_product_click', c); }
+    } catch (x) {}
+  }
+  function utm(u, content) {   // standalone only: keep the original channel (qr, app, whatsapp...) on the store visit
+    if (ON_STORE || !/^https:\/\/(www\.)?elhekmaonline\.com\//.test(u || '')) return u;
+    try { var x = new URL(u); x.searchParams.set('utm_source', ENTRY.source === 'direct' ? 'magazine' : ENTRY.source); x.searchParams.set('utm_medium', ENTRY.medium && ENTRY.medium !== 'none' ? ENTRY.medium : 'magazine');
+      x.searchParams.set('utm_campaign', 'magazine_' + ((ED && ED.id) || 'edition')); if (content) x.searchParams.set('utm_content', content); return x.toString(); } catch (e) { return u; }
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function sar(v) { return v == null || isNaN(v) ? '' : (Math.round(v * 100) / 100).toLocaleString('en-US'); }
   function media(src) { var m = String(src || '').match(/https:\/\/media\.zid\.store\/[^?#\s]+/); return m ? m[0] : src; }
@@ -152,6 +173,7 @@
 
   function mount(box, data, pageImgs) {
     ED = data;
+    if (!ON_STORE) { (data.hotspots || []).forEach(function (h) { if (h.url) h.url = utm(h.url, h.id); }); if (data.branches_url) data.branches_url = utm(data.branches_url, 'branches'); if (data.app) data.app = utm(data.app, 'app'); }
     var srcs = pageImgs && pageImgs.length ? pageImgs : data.pages;
     var match = srcs.length === data.pages.length && data.pages.every(function (u, k) { return srcs[k].split('?')[0].indexOf(u.split('/').pop().split('.')[0]) > -1; });
     var end = new Date(data.valid_to + 'T23:59:59+03:00'), expired = new Date() > end;
