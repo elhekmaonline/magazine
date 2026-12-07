@@ -215,7 +215,7 @@
       var tb = tip.querySelector('.hkm-add');
       function tstate(pr, final) { tb.classList.remove('br', 'view'); if (pr.branches) { tb.classList.add('br'); tb.innerHTML = STORE + ' متوفر في الفروع'; } else if (final && !pr.live) { tb.classList.add('view'); tb.innerHTML = I.bag + ' عرض المنتج'; } }
       tstate(priceOf(h, null), false);
-      tb.onclick = function () { if (tb.classList.contains('br')) return goBranches(h, 'tooltip'); if (tb.classList.contains('view')) { goto(h.url); return; } addToCart(h, tb, 'tooltip'); };
+      tb.onclick = function () { if (tb.classList.contains('br')) return goBranches(h, 'tooltip'); if (tb.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: 'tooltip', item_name: h.title, magazine_page: h.page }); goto(h.url); return; } addToCart(h, tb, 'tooltip'); };
       tip.querySelector('.hkm-sec').onclick = function () { openSheet(h, 'tooltip'); };
       live(h).then(function (p) { if (tip.__h === h.id) { var pr = priceOf(h, p); tip.querySelector('.pz').innerHTML = priceHTML(pr); tstate(pr, true); } });
       tip.__h = h.id; tip.className = 'hkm-tipbox on';
