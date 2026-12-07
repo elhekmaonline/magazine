@@ -2,6 +2,11 @@
 (function () {
   'use strict';
   if (window.__hkmMag) return; window.__hkmMag = 1;
+  // Inside an iframe (e.g. embedded in a product description in the store app) every link must leave the frame:
+  // window.open hands the URL to the app / browser, which opens product pages natively.
+  var FRAMED = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+  function goto(u) { if (FRAMED) { var w = window.open(u, '_blank'); if (!w) location.href = u; } else location.href = u; }
+  if (FRAMED) { try { var bt = document.createElement('base'); bt.target = '_blank'; document.head.appendChild(bt); } catch (e) {} }
   var SCRIPT = document.currentScript && document.currentScript.src || '';
   var BASE = SCRIPT ? SCRIPT.replace(/dist\/magazine(\.min)?\.js.*$/, '') : '';
   var FLIP_JS = 'https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js';
@@ -168,7 +173,7 @@
     function toast(html) { var t = document.querySelector('.hkm-toast'); if (t) t.remove(); t = el('div', 'hkm-toast', html); document.body.appendChild(t); clearTimeout(toastT); toastT = setTimeout(function () { t.remove(); }, 4500); return t; }
     function openCart() { try { if (typeof window.showShoppingCart === 'function') { window.showShoppingCart(); return; } } catch (x) {} location.href = '/cart/view'; }
     function addToCart(h, btn, view, qty) {
-      if (!h.pid || !window.zid || !zid.cart || !zid.cart.addProduct) { location.href = h.url; return; }
+      if (!h.pid || !window.zid || !zid.cart || !zid.cart.addProduct) { goto(h.url); return; }
       btn.disabled = true; var old = btn.innerHTML; btn.innerHTML = '...';
       zid.cart.addProduct({ product_id: h.pid, quantity: qty || 1 }).then(function () {
         btn.disabled = false; btn.classList.add('ok'); btn.innerHTML = I.check + ' أضيف';
@@ -177,7 +182,7 @@
         t.querySelector('button').onclick = function () { t.remove(); closeAll(); setTimeout(openCart, 60); };
         try { if (typeof window.fetchCart === 'function') window.fetchCart(); } catch (x) {}
         track('magazine_add_to_cart', { item_id: h.pid, item_name: h.title, magazine_page: h.page, magazine_view: view });
-      }).catch(function () { btn.disabled = false; btn.innerHTML = old; location.href = h.url; });
+      }).catch(function () { btn.disabled = false; btn.innerHTML = old; goto(h.url); });
     }
     var tip = el('div', 'hkm-tipbox'); tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
     function tipShow(h, a) {
@@ -188,7 +193,7 @@
       var tb = tip.querySelector('.hkm-add');
       function tstate(pr, final) { tb.classList.remove('br', 'view'); if (pr.branches) { tb.classList.add('br'); tb.innerHTML = STORE + ' متوفر في الفروع'; } else if (final && !pr.live) { tb.classList.add('view'); tb.innerHTML = I.bag + ' عرض المنتج'; } }
       tstate(priceOf(h, null), false);
-      tb.onclick = function () { if (tb.classList.contains('br')) return goBranches(h, 'tooltip'); if (tb.classList.contains('view')) { location.href = h.url; return; } addToCart(h, tb, 'tooltip'); };
+      tb.onclick = function () { if (tb.classList.contains('br')) return goBranches(h, 'tooltip'); if (tb.classList.contains('view')) { goto(h.url); return; } addToCart(h, tb, 'tooltip'); };
       tip.querySelector('.hkm-sec').onclick = function () { openSheet(h, 'tooltip'); };
       live(h).then(function (p) { if (tip.__h === h.id) { var pr = priceOf(h, p); tip.querySelector('.pz').innerHTML = priceHTML(pr); tstate(pr, true); } });
       tip.__h = h.id; tip.className = 'hkm-tipbox on';
@@ -201,7 +206,7 @@
     function tipHide(now) { clearTimeout(tipT); tipT = setTimeout(function () { tip.className = 'hkm-tipbox'; tip.__h = null; }, now === true ? 0 : 220); }
     tip.addEventListener('mouseenter', function () { clearTimeout(tipT); }); tip.addEventListener('mouseleave', tipHide);
     window.addEventListener('scroll', function () { tipHide(true); }, { passive: true });
-    function goBranches(h, slot) { track('magazine_branches_click', { item_name: h.title, magazine_page: h.page, creative_slot: slot }); location.href = data.branches_url || '/pages/stores'; }
+    function goBranches(h, slot) { track('magazine_branches_click', { item_name: h.title, magazine_page: h.page, creative_slot: slot }); goto(data.branches_url || '/pages/stores'); }
     function hl(id, on) { [].forEach.call(document.querySelectorAll('[data-h="' + id + '"]'), function (e) { e.classList.toggle('hl', on); }); }
     function item(h, slot) {
       var d = el('div', 'hkm-it'); d.setAttribute('data-h', h.id);
@@ -210,7 +215,7 @@
       var b = d.querySelector('.hkm-add');
       b.onclick = function () {
         if (b.classList.contains('br')) return goBranches(h, slot);
-        if (b.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: slot, item_name: h.title, magazine_page: h.page }); location.href = h.url; return; }
+        if (b.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: slot, item_name: h.title, magazine_page: h.page }); goto(h.url); return; }
         addToCart(h, b, slot);
       };
       function state(pr, final) {   // button: add to cart / branches only / view (product not live yet)
@@ -256,7 +261,7 @@
       paint();
       q.querySelector('[data-q="+"]').onclick = function () { qty = Math.min(10, qty + 1); paint(); };
       q.querySelector('[data-q="-"]').onclick = function () { qty = Math.max(1, qty - 1); paint(); };
-      b.onclick = function () { if (b.classList.contains('br')) return goBranches(h, view + '_quickview'); if (b.classList.contains('view')) { location.href = h.url; return; } addToCart(h, b, view + '_quickview', qty); setTimeout(paint, 2600); };
+      b.onclick = function () { if (b.classList.contains('br')) return goBranches(h, view + '_quickview'); if (b.classList.contains('view')) { goto(h.url); return; } addToCart(h, b, view + '_quickview', qty); setTimeout(paint, 2600); };
       body.querySelector('.qx').onclick = function () { closeAll(); };
       body.querySelector('.qlink').addEventListener('click', function () { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: 'quickview_details', item_name: h.title, magazine_page: h.page, magazine_view: view }); });
       live(h).then(function (p) {
