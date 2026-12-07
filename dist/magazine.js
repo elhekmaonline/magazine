@@ -16,9 +16,10 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function svg(d, s) { return '<svg viewBox="0 0 24 24" width="' + (s || 18) + '" height="' + (s || 18) + '" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; }
   var I = {
-    r: svg('M9 6l6 6-6 6', 22), l: svg('M15 6l-6 6 6 6', 22), bag: svg('M6 7h12l-1 13H7L6 7zm3 0a3 3 0 016 0', 16), cart: svg('M3 4h2l2.4 11h10.2L20 7H6.2M9 20a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z', 16),
+    r: svg('M9 6l6 6-6 6', 22), l: svg('M15 6l-6 6 6 6', 22), bag: svg('M6 7h12l-1 13H7L6 7zm3 0a3 3 0 016 0', 16), cart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.06 15.19l.37-2.07c.43-2.45.65-3.67 1.5-4.4C5.78 8 7.01 8 9.47 8h5.06c2.46 0 3.68 0 4.54.72.85.73 1.07 1.95 1.5 4.4l.37 2.07c.6 3.39.9 5.08-.02 6.2-.92 1.11-2.62 1.11-6.02 1.11H9.1c-3.4 0-5.1 0-6.02-1.11-.92-1.12-.62-2.81-.02-6.2z" stroke="currentColor" stroke-width="1.9"/><path d="M7.5 8l.17-2.01A4.35 4.35 0 0112 2a4.35 4.35 0 014.33 3.99L16.5 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
     list: svg('M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'), share: svg('M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v14'), full: svg('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'),
     x: svg('M6 6l12 12M18 6L6 18'), check: svg('M5 12l5 5L20 7', 16), search: svg('M11 18a7 7 0 100-14 7 7 0 000 14zm9 3l-4.3-4.3', 16),
+    storebag: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.06 15.19l.37-2.07c.43-2.45.65-3.67 1.5-4.4C5.78 8 7.01 8 9.47 8h5.06c2.46 0 3.68 0 4.54.72.85.73 1.07 1.95 1.5 4.4l.37 2.07c.6 3.39.9 5.08-.02 6.2-.92 1.11-2.62 1.11-6.02 1.11H9.1c-3.4 0-5.1 0-6.02-1.11-.92-1.12-.62-2.81-.02-6.2z" stroke="currentColor" stroke-width="1.9"/><path d="M7.5 8l.17-2.01A4.35 4.35 0 0112 2a4.35 4.35 0 014.33 3.99L16.5 8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
     trolley: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h2.6l2.3 10.2h10.1l2.1-7.4H6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.2" cy="18.6" r="1.7" fill="currentColor"/><circle cx="16.4" cy="18.6" r="1.7" fill="currentColor"/></svg>',
     shop: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zm3 0V7a3 3 0 016 0v1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>',
     plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
@@ -39,7 +40,7 @@
     '.hkm-hs:before{content:"";position:absolute;inset:0;border-radius:12px;border:2px solid transparent;transition:border-color .2s,background .2s}',
     '.hkm-hs:hover:before,.hkm-hs:focus-visible:before,.hkm-hs.hl:before{border-color:' + C.pink + ';background:rgba(229,25,126,.08)}',
     '.hkm-dot{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:' + C.pink + ';color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(229,25,126,.45),0 0 0 3px rgba(255,255,255,.9);pointer-events:none;transition:transform .2s}',
-    '.hkm-dot svg{width:17px;height:17px}.hkm-dot:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(229,25,126,.55);opacity:0}',
+    '.hkm-dot svg{width:18px;height:18px}.hkm-dot:after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(229,25,126,.55);opacity:0}',
     '@media (hover:hover){.hkm-seen .hkm-dot:after{animation:hkmring 1.4s ease-out 2}}',
     '.hkm-hs:hover .hkm-dot,.hkm-hs.hl .hkm-dot{transform:scale(1.18)}.hkm-hs.goto .hkm-dot{background:' + C.green + ';box-shadow:0 2px 8px rgba(31,111,63,.4),0 0 0 3px rgba(255,255,255,.9)}.hkm-hs.goto .hkm-dot:after{border-color:rgba(31,111,63,.45)}',
     '@keyframes hkmring{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.55);opacity:0}}',
@@ -54,7 +55,7 @@
     '.hkm-br{display:inline-flex;align-items:center;gap:5px;background:' + C.green2 + ';color:' + C.green + ';font-weight:700;font-size:11.5px;border-radius:8px;padding:2px 8px;width:max-content}.hkm-add.br{background:#fff;color:' + C.green + ';border:1px solid ' + C.green + '}.hkm-hs.br .hkm-dot{background:' + C.green + '}',
     '.hkm-pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px}',
     '@media (prefers-reduced-motion:reduce){.hkm-seen .hkm-dot:after{animation:none}.hkm *,.hkm-sheet *,.hkm-lb *,.hkm-drw *{transition:none!important;animation:none!important}}',
-    '.hkm-desk{display:none}.hkm-dwrap{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}',
+    '.hkm-desk{display:none}.hkm-dwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}.hkm-dwrap>*{min-width:0;max-width:100%}.hkm-side{min-width:0;overflow:hidden}',
     '.hkm-stage{position:relative;display:flex;justify-content:center;align-items:center;padding:14px 66px;background:radial-gradient(ellipse at center,#fff 0,' + C.bg + ' 72%);border-radius:22px;min-height:300px}',
     '.hkm-book{transition:transform .45s ease}.hkm-arrow{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;border:1px solid ' + C.line + ';background:#fff;color:' + C.ink + ';display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.09);z-index:3;transition:opacity .2s,color .15s}',
     '.hkm-arrow:hover{color:' + C.pink + '}.hkm-arrow[disabled]{opacity:.25;cursor:default}.hkm-arrow.next{left:8px}.hkm-arrow.prev{right:8px}',
@@ -322,7 +323,7 @@
         var b = h.box, a = el('a', 'hkm-hs ' + h.kind + (h.avail === 'branches' ? ' br' : '')); a.setAttribute('data-h', h.id);
         a.style.cssText = 'left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%';
         a.setAttribute('aria-label', h.title + (h.price ? ' - ' + sar(h.price) + ' ريال' : ''));
-        a.appendChild(el('span', 'hkm-dot', h.kind === 'goto' ? I.l : h.kind === 'app' ? I.bag : I.trolley));
+        a.appendChild(el('span', 'hkm-dot', h.kind === 'goto' ? I.l : h.kind === 'app' ? I.bag : I.storebag));
         if (h.kind === 'product') {
           a.href = h.url;
           if (!touch) { a.addEventListener('mouseenter', function () { tipShow(h, a); }); a.addEventListener('mouseleave', tipHide); a.addEventListener('focus', function () { tipShow(h, a); }); a.addEventListener('blur', tipHide); }
