@@ -1,0 +1,19 @@
+# Elhekma shoppable magazine
+
+Viewer and data for the shoppable magazine page on elhekmaonline.com (`/pages/magazine`).
+
+- `dist/magazine.js` - the viewer (flip book on desktop, scrolling pages + product sheet on mobile, GA4 events via GTM `gtmDataLayer`).
+- `data/current.json` - the live edition: page images (on Zid media), hotspots, offer prices, product links.
+- `tools/build_edition.py` - builds `data/current.json` from `tools/offers_spec.py` and the store's product data.
+
+The store loads it with a small loader in Zid "Edit JS" that runs only on the magazine page:
+
+```js
+/* MAGAZINE LOADER */(function(){try{if(!/\/pages\/(129131|magazine)\//.test(location.pathname+'/'))return;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/noureldeenloutah/elhekma-magazine@main/dist/magazine.js';s.async=true;document.head.appendChild(s);}catch(e){}})();
+```
+
+New edition: upload the new page images to the Zid page, update the spec, run the build, push, then purge the jsDelivr cache:
+`https://purge.jsdelivr.net/gh/noureldeenloutah/elhekma-magazine@main/dist/magazine.js` and `.../data/current.json`.
+If anything fails, the page keeps showing its plain images.
+
+Page flip: [StPageFlip](https://github.com/Nodlik/StPageFlip) (MIT), loaded from jsDelivr.
