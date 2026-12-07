@@ -474,6 +474,9 @@
           var h = document.createElement('p'); h.style.cssText = 'text-align:center;margin:14px 0 0;font-weight:700;color:#1f6f3f';
           h.textContent = 'كل منتجات المجلة ↓';
           w.appendChild(box); w.appendChild(h); at.parentNode.insertBefore(w, at.nextSibling);
+          // the two "browse the magazine" cards exist for the app only; the web already shows the magazine itself
+          var hideCards = function () { [].forEach.call(document.querySelectorAll('#products-list .product-item'), function (c) { var a = c.querySelector('a[href*="/products/"]'); var u = a ? decodeURIComponent(a.getAttribute('href')) : ''; if (/MAG-BROWSE|تصفح-مجلة-الحكمة|اضغط-هنا-لتصفح-المجلة/.test(u)) { var col = c.closest('.prod-col') || c; col.style.display = 'none'; } }); };
+          hideCards(); try { new MutationObserver(hideCards).observe(document.getElementById('products-list') || document.body, { childList: true, subtree: true }); } catch (x) {}
         }
       }
       if (!box || box.getAttribute('data-hkm')) return;
