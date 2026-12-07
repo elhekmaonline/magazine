@@ -18,6 +18,8 @@ EDITION = dict(
                                         'aed7935f-4c55-46ef-80a9-159b1eab1e05', '8b31f087-0fd3-4328-9c2c-fbf696294158',
                                         'f49c3c47-f1e0-4c2f-9e44-af65301db406', '6459c38c-f85a-4764-b191-da5d9f2e60a2']],
     app='https://elhekmaonline.com/?go=app&utm_source=magazine&utm_medium=web&utm_campaign=magazine',
+    sections={'2': 'العناية بالبشرة', '3': 'باقات البشرة', '4': 'العناية بالشعر', '5': 'أهداف 2027', '6': 'العسل والمختوم', '7': 'الصحة والطاقة', '8': 'الرياضة'},
+    sections_short={'1': 'الغلاف', '2': 'البشرة', '3': 'باقات', '4': 'الشعر', '5': 'أهدافك', '6': 'العسل', '7': 'الصحة', '8': 'الرياضة'},
     extra=[dict(page=8, box=[8, 64, 25, 79], kind='app', title='حمّل تطبيق الحكمة')],
 )
 
@@ -56,6 +58,11 @@ for k, (box, tgt) in enumerate(GOALS, 1):
     hs.append(dict(id=f'p5-g{k}', page=5, box=list(box), kind='goto', target=tgt, title=f'الهدف {k}'))
 for k, e in enumerate(EDITION.pop('extra'), 1):
     hs.append(dict(id=f'p{e["page"]}-x{k}', page=e['page'], box=e['box'], kind=e['kind'], title=e['title']))
+DOT = {'p4-14': 'bl', 'p8-29': 'tr', 'p2-08': 'bl'}
+BOX = {'p4-16': [4, 80, 31, 94], 'p2-05': [14, 68, 25, 88]}   # boxes adjusted after review (8 Dec)   # marker corner where top-left hides printed text
+for h in hs:
+    if h['id'] in DOT: h['dot'] = DOT[h['id']]
+    if h['id'] in BOX: h['box'] = BOX[h['id']]
 EDITION['hotspots'] = hs
 os.makedirs(f'{ROOT}/data', exist_ok=True)
 json.dump(EDITION, open(f'{ROOT}/data/current.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

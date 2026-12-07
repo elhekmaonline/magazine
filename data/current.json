@@ -91,9 +91,9 @@
    "page": 2,
    "box": [
     14,
-    63,
+    68,
     25,
-    90
+    88
    ],
    "kind": "product",
    "title": "إمبريوليس كريم ترطيب بالهيالورونيك",
@@ -152,7 +152,8 @@
    "old": 55,
    "url": "https://elhekmaonline.com/products/IM-Sure-For-My-Skin-Ampoule-30-ml",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/01a91574-5257-4606-a639-cdb4a0487bab.jpg",
-   "pid": "603c6e78-3c25-4c68-bdd3-10284e3405aa"
+   "pid": "603c6e78-3c25-4c68-bdd3-10284e3405aa",
+   "dot": "bl"
   },
   {
    "id": "p2-09",
@@ -254,7 +255,8 @@
    "old": 207.89,
    "url": "https://elhekmaonline.com/products/باقة-كارسيل-ماسك-الشعر-بالكولاجين-والمكا-دازي-شامبو-الارجان-دازي-زيت-الشعر-الطبيعي-لتطويل-الشعر-فرشة-شامبو-سيليكون-لتدليك-فروة-الرأس",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/b3260775-e748-4ea7-96bf-86b4ece620ab.jpg",
-   "pid": "c888d9e4-db4a-45be-97a8-200c09a0a0b7"
+   "pid": "c888d9e4-db4a-45be-97a8-200c09a0a0b7",
+   "dot": "bl"
   },
   {
    "id": "p4-15",
@@ -278,7 +280,7 @@
    "page": 4,
    "box": [
     4,
-    73,
+    80,
     31,
     94
    ],
@@ -475,7 +477,8 @@
    "old": 808,
    "url": "https://elhekmaonline.com/products/باقة-دازي-ميزان-الكتروني-بلوتوث-كنوز-الدراجة-الرياضيه",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/a6563364-7138-4536-908a-c2ec28280a5f.jpg",
-   "pid": "1a9d9490-f08f-484f-8fd5-a24a82ec88dd"
+   "pid": "1a9d9490-f08f-484f-8fd5-a24a82ec88dd",
+   "dot": "tr"
   },
   {
    "id": "p5-g1",
@@ -567,5 +570,24 @@
    "kind": "app",
    "title": "حمّل تطبيق الحكمة"
   }
- ]
+ ],
+ "sections": {
+  "2": "العناية بالبشرة",
+  "3": "باقات البشرة",
+  "4": "العناية بالشعر",
+  "5": "أهداف 2027",
+  "6": "العسل والمختوم",
+  "7": "الصحة والطاقة",
+  "8": "الرياضة"
+ },
+ "sections_short": {
+  "1": "الغلاف",
+  "2": "البشرة",
+  "3": "باقات",
+  "4": "الشعر",
+  "5": "أهدافك",
+  "6": "العسل",
+  "7": "الصحة",
+  "8": "الرياضة"
+ }
 }
