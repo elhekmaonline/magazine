@@ -466,6 +466,16 @@
   function start() {
     try {
       var box = document.querySelector('[data-hkm-magazine]') || document.querySelector('.blog-text');
+      if (!box && /\/categories\/1810427(\/|$)/.test(location.pathname)) {   // the magazine category: magazine on top, products below
+        var at = document.querySelector('#main-content .subTitle-detail');
+        if (at) {
+          var w = document.createElement('div'); w.className = 'container-fluid'; w.style.cssText = 'padding-top:8px;padding-bottom:8px';
+          box = document.createElement('div'); box.setAttribute('data-hkm-magazine', '');
+          var h = document.createElement('p'); h.style.cssText = 'text-align:center;margin:14px 0 0;font-weight:700;color:#1f6f3f';
+          h.textContent = 'كل منتجات المجلة ↓';
+          w.appendChild(box); w.appendChild(h); at.parentNode.insertBefore(w, at.nextSibling);
+        }
+      }
       if (!box || box.getAttribute('data-hkm')) return;
       box.setAttribute('data-hkm', '1');
       var imgs = [].slice.call(box.querySelectorAll('img')).map(function (i) { return i.getAttribute('src'); }).filter(Boolean);
