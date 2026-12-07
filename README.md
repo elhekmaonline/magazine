@@ -17,3 +17,9 @@ New edition: upload the new page images to the Zid page, update the spec, run th
 If anything fails, the page keeps showing its plain images.
 
 Page flip: [StPageFlip](https://github.com/Nodlik/StPageFlip) (MIT), loaded from jsDelivr.
+
+## Printed QR codes depend on this URL — never rename
+Branch stands (printed once, Dec 2026) carry a QR to
+`https://noureldeenloutah.github.io/elhekma-magazine/?utm_source=qr&utm_medium=branch&utm_campaign=magazine`.
+Do not rename this repository or the GitHub account, and do not disable GitHub Pages: every printed stand would break.
+Each new edition only replaces `data/current.json` (+ the page images); between editions show the "coming soon" teaser instead of an empty page.
