@@ -1,0 +1,571 @@
+{
+ "id": "2027-new-year",
+ "name": "عروض بداية العام 2027",
+ "valid_from": "2026-12-16",
+ "valid_to": "2027-02-03",
+ "note": "جميع الأسعار شاملة الضريبة",
+ "ratio": 1.3687374749498997,
+ "branches_url": "https://elhekmaonline.com/pages/stores",
+ "pages": [
+  "https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg",
+  "https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/cc1286be-74f7-4221-ac16-654404900bb0.jpg",
+  "https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/178fd1b4-efe1-4720-b79c-0e9e8dbd74a5.jpg",
+  "https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/2b999912-5a22-4c35-b9c9-cf39f9b261f8.jpg",
+  "https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/aed7935f-4c55-46ef-80a9-159b1eab1e05.jpg",
+  "https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/8b31f087-0fd3-4328-9c2c-fbf696294158.jpg",
+  "https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/f49c3c47-f1e0-4c2f-9e44-af65301db406.jpg",
+  "https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/6459c38c-f85a-4764-b191-da5d9f2e60a2.jpg"
+ ],
+ "app": "https://elhekmaonline.com/?go=app&utm_source=magazine&utm_medium=web&utm_campaign=magazine",
+ "hotspots": [
+  {
+   "id": "p2-01",
+   "page": 2,
+   "box": [
+    14,
+    5,
+    35,
+    29
+   ],
+   "kind": "product",
+   "title": "باقة أكسس واي: سيروم العين + تصحيح البقع",
+   "price": 89,
+   "old": 119.96,
+   "url": "https://elhekmaonline.com/products/باقة-اكسس-واي-سيروم-العين-بالكولاجين-النباتي-10-مل-اكسس-واي-سيروم-تصحيح-البقع-الداكنة-50-مل",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/6c2201ce-cf31-4484-93cd-e202581d40b5.jpg",
+   "pid": "b6a20ef1-0294-4cac-986d-5c038b9b1135"
+  },
+  {
+   "id": "p2-02",
+   "page": 2,
+   "box": [
+    56,
+    6,
+    87,
+    28
+   ],
+   "kind": "product",
+   "title": "باقة أرينسيا مضاد للتجاعيد + ميديكيوب كريم الكولاجين",
+   "price": 99,
+   "old": 126.99,
+   "url": "https://elhekmaonline.com/products/باقة-ميديكيوب-كريم-الكبسولات-الوردية-بالكولاجين-55-جم-ارينسيامكثف-مضادللتجاعيد-وشد-البشرة-30-مل",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/b77487ff-1a8a-420a-a17f-777ab798fd4e.jpg",
+   "pid": "508b82c3-a4f6-4a68-8ec3-1054b7ede1f3"
+  },
+  {
+   "id": "p2-03",
+   "page": 2,
+   "box": [
+    7,
+    33,
+    33,
+    57
+   ],
+   "kind": "product",
+   "title": "باقة ACM ديبي وايت + ذا أورديناري الهيالورونيك",
+   "price": 89,
+   "old": 163.99,
+   "url": "https://elhekmaonline.com/products/باقة-اي-سي-ام-كريم-ديبى-وايت-ادفانسد-40-مل-ذا-اورديناري-سيروم-حمض-الهيالورونيك-2-بي-5-للبشرة-30-مل",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/21ad0025-2972-4749-b5c9-732e3a4f3c60.jpg",
+   "pid": "81267b9e-1cb8-4c5d-91e5-d4ba3cfa687c"
+  },
+  {
+   "id": "p2-04",
+   "page": 2,
+   "box": [
+    63,
+    43,
+    81,
+    64
+   ],
+   "kind": "product",
+   "title": "باقة سيليماكس: سيروم ذا فيتا ريتينول + كريم الريتينال",
+   "price": 89,
+   "old": 132,
+   "url": "https://elhekmaonline.com/products/باقة-سيليماكس-كريم-معزز-للبشرة-بالريتينال-15-مل-سيليماكس-سيروم-ذا-فيتا-ريتينول-لشد-البشرة-30-مل",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/23468f1a-e5dd-4204-b9f0-001599159585.jpg",
+   "pid": "1d40fb29-eccb-43f3-91d5-dc6707786d95"
+  },
+  {
+   "id": "p2-05",
+   "page": 2,
+   "box": [
+    14,
+    63,
+    25,
+    90
+   ],
+   "kind": "product",
+   "title": "إمبريوليس كريم ترطيب بالهيالورونيك",
+   "price": 46,
+   "old": 87,
+   "url": "https://elhekmaonline.com/products/Embryolisse-Daily-Face-Moisturizing-Cream-with-Hyaluronic-75ml",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/ac6e9056-4440-48fe-8099-fa010157498b.jpg",
+   "pid": "2502d17d-c9a4-44e5-b9ec-17c7bb8f70c1"
+  },
+  {
+   "id": "p2-06",
+   "page": 2,
+   "box": [
+    27,
+    57,
+    42,
+    82
+   ],
+   "kind": "product",
+   "title": "ذا أورديناري تونر جليكوليك أسيد 7%",
+   "price": 49,
+   "old": 72,
+   "url": "https://elhekmaonline.com/products/The-Ordinary-Glycolic-Acid-7-Toner-240ml",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/7c760243-d25f-4642-b29d-536a0238f16d.jpg",
+   "pid": "c39506da-db26-4609-b28d-1bce22c34ee9"
+  },
+  {
+   "id": "p2-07",
+   "page": 2,
+   "box": [
+    43,
+    70,
+    53,
+    90
+   ],
+   "kind": "product",
+   "title": "كي سيكريت سيول 1988 سيروم ريتينال",
+   "price": 46,
+   "old": 65,
+   "url": "https://elhekmaonline.com/products/K-Secret-Seoul-1988-Ginseng-Retinal-Serum-30ml",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/4da4f02a-28e0-4bd3-8326-c95012754fad.webp",
+   "pid": "dbe3f899-f0a7-4daa-b9af-e10912428165"
+  },
+  {
+   "id": "p2-08",
+   "page": 2,
+   "box": [
+    55,
+    64,
+    66,
+    83
+   ],
+   "kind": "product",
+   "title": "أم سوري فور ماي سكين أمبولة",
+   "price": 42,
+   "old": 55,
+   "url": "https://elhekmaonline.com/products/IM-Sure-For-My-Skin-Ampoule-30-ml",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/01a91574-5257-4606-a639-cdb4a0487bab.jpg",
+   "pid": "603c6e78-3c25-4c68-bdd3-10284e3405aa"
+  },
+  {
+   "id": "p2-09",
+   "page": 2,
+   "box": [
+    66,
+    73,
+    78,
+    90
+   ],
+   "kind": "product",
+   "title": "إيكوال بيري سيروم فيتامين سي",
+   "price": 42,
+   "old": 89,
+   "url": "https://elhekmaonline.com/products/Equal-Berry-Vitamin-C-Brightening-Serum",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/51f5c44a-e505-4924-9a66-eb615b42396a.png",
+   "pid": "18005b3c-2a74-479a-b8f0-f727b09e2a88"
+  },
+  {
+   "id": "p3-10",
+   "page": 3,
+   "box": [
+    34,
+    5,
+    94,
+    31
+   ],
+   "kind": "product",
+   "title": "باقة تنظيف عميق ولون موحد (بيوديرما + سيليماكس + بيوتي أوف جوسون + دازي)",
+   "price": 199,
+   "old": 354,
+   "url": "https://elhekmaonline.com/products/باقة-بيوديرما-سيبيوم-جل-رغوي-منظف-للبشرة-سيليماكس-سيروم-ذا-فيتا-ريتينول-لشد-البشرة-دازي-كريم-التفتيح-الفوري-بيوتي-اوف-جوسون-كريم-واقي-شمس",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/508d4de8-38e3-418c-93fa-8a5d31f53110.jpg",
+   "pid": "5bbb5b6d-49e3-43e9-95a2-ab4369f505e4"
+  },
+  {
+   "id": "p3-11",
+   "page": 3,
+   "box": [
+    10,
+    35,
+    62,
+    62
+   ],
+   "kind": "product",
+   "title": "باقة ترطيب يعيد النضارة (فرمونا + بي بي لاب كولاجين + سيليماكس + كي سيكريت)",
+   "price": 258,
+   "old": 346.99,
+   "url": "https://elhekmaonline.com/products/باقة-سيليماكس-كريم-معزز-للبشرة-بالريتينال-كي-سيكريت-سيول-1988-سيروم-ريتينال-بالجينسنج-بى-بى-لاب-كولاجين-بحرى-لمقاومة-التجاعيد-فرمونا-فوم-منظف-بهيالورنيك-لجميع-البشرة",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/018d33bc-5ec7-4927-8a24-591e73b48e62.jpg",
+   "pid": "c7acc1fc-9315-4279-8c05-bdc48a301d73"
+  },
+  {
+   "id": "p3-12",
+   "page": 3,
+   "box": [
+    5,
+    64,
+    39,
+    93
+   ],
+   "kind": "product",
+   "title": "باقة ترطيب لنعومة ومرونة (كي سيكريت + دازي لبان الذكر)",
+   "price": 148,
+   "old": 258,
+   "url": "https://elhekmaonline.com/products/باقة-كي-سيكريت-سيول-1988-كريم-ريتينال-تحت-العين-30-مل-دازي-كريم-تفتيح-للبشرة-باللبان-الذكر-41-100-جم-دازي-سيروم-لبان-الذكر-40-مل",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/37e9fb07-a1df-4217-af23-4caaaeadb055.jpg",
+   "pid": "071c0ea7-c959-41a2-a61a-914724963e63"
+  },
+  {
+   "id": "p3-13",
+   "page": 3,
+   "box": [
+    54,
+    64,
+    87,
+    92
+   ],
+   "kind": "product",
+   "title": "باقة تقشير لطيف وترطيب (دوف + دازي كولاجين + لاروش بوزاي)",
+   "price": 123,
+   "old": 176,
+   "url": "https://elhekmaonline.com/products/باقة-دوف-مقشر-جسم-بالرمان-298-جم-دازي-كريم-الكولاجين-والهالورينك-للبشرة-120-جم-لاروش-بوزاي-انثيليوس-واقي-شمس-سائل-spf-50-50-مل",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/42409a30-345f-4a56-ba7f-7833fbaeef6a.jpg",
+   "pid": "e9486278-95a2-4ba4-99e4-36a3a469f555"
+  },
+  {
+   "id": "p4-14",
+   "page": 4,
+   "box": [
+    36,
+    5,
+    86,
+    28
+   ],
+   "kind": "product",
+   "title": "مجموعة الكثافة (كارسيل + دازي زيت وشامبو الأرجان + فرشاة)",
+   "price": 165,
+   "old": 207.89,
+   "url": "https://elhekmaonline.com/products/باقة-كارسيل-ماسك-الشعر-بالكولاجين-والمكا-دازي-شامبو-الارجان-دازي-زيت-الشعر-الطبيعي-لتطويل-الشعر-فرشة-شامبو-سيليكون-لتدليك-فروة-الرأس",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/b3260775-e748-4ea7-96bf-86b4ece620ab.jpg",
+   "pid": "c888d9e4-db4a-45be-97a8-200c09a0a0b7"
+  },
+  {
+   "id": "p4-15",
+   "page": 4,
+   "box": [
+    13,
+    32,
+    61,
+    57
+   ],
+   "kind": "product",
+   "title": "مجموعة التساقط (جولدن هورس + ميلي + فينو)",
+   "price": 169,
+   "old": 271,
+   "url": "https://elhekmaonline.com/products/باقة-ميلي-زيت-اكليل-الجبل-والنعناع-لتقوية-الشعر-جولدن-زيت-زيل-الحصان-لتكثيف-وتطويل-جولدن-هورس-شامبو-الشعر-فينو-ماسك-للشعر-بريميوم-تاتش",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/f568b97b-ab61-4b07-a261-8be41935c057.jpg",
+   "pid": "1705f078-d82c-4ed5-936e-aa274985979e"
+  },
+  {
+   "id": "p4-16",
+   "page": 4,
+   "box": [
+    4,
+    73,
+    31,
+    94
+   ],
+   "kind": "product",
+   "title": "باقة كلر واو دريم كوت + دازي مجفف شعر",
+   "price": 199,
+   "old": 333.99,
+   "url": "https://elhekmaonline.com/products/باقة-كلر-واو-دريم-كوت-بخاخ-لمقاومة-تجعد-الشعر-200-مل-دازي-مجفف-شعر-احترافي",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/0fdfc878-cbf1-44d0-9e29-561ce0728d33.jpg",
+   "pid": "5515f238-835a-4f0e-939d-694310baa0ff"
+  },
+  {
+   "id": "p4-17",
+   "page": 4,
+   "box": [
+    32,
+    71,
+    53,
+    89
+   ],
+   "kind": "product",
+   "title": "باقة دازي الوسمة: شامبو + كريم",
+   "price": 168,
+   "old": 262.99,
+   "url": "https://elhekmaonline.com/products/waswa-hair-darkening-bundle",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/4742146a-7b4c-4e21-bd2a-e5680cb458fa.jpg",
+   "pid": "7dc4d715-87d7-48fa-bbe5-f696d2fe6ae8"
+  },
+  {
+   "id": "p4-18",
+   "page": 4,
+   "box": [
+    64,
+    55,
+    87,
+    92
+   ],
+   "kind": "product",
+   "title": "سفن جرين صابون شامبو (سعر القطعة)",
+   "price": 28,
+   "old": null,
+   "url": "https://elhekmaonline.com/products/seven-green-black-polygonum-shampoo-bar-120g",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/7cef0a1d-d720-41d7-affe-340d4fd7d5b0.jpg",
+   "pid": "5355fd69-676e-4e12-a790-0e90270f94ad"
+  },
+  {
+   "id": "p6-19",
+   "page": 6,
+   "box": [
+    42,
+    7,
+    89,
+    29
+   ],
+   "kind": "product",
+   "title": "فيفاء المختوم الفلسطيني (قطعتين)",
+   "price": 169,
+   "old": 236,
+   "url": "https://elhekmaonline.com/products/al-makhtoum-palestinian-honey-500g-1-1",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/001be96e-dc4f-4498-9cec-34b008401814.png",
+   "pid": "ffbc11a1-dfbe-410d-812e-f50e1e60e8f1"
+  },
+  {
+   "id": "p6-20",
+   "page": 6,
+   "box": [
+    24,
+    33,
+    37,
+    48
+   ],
+   "kind": "product",
+   "title": "هانيويل عسل الكستناء المر (قطعتين)",
+   "price": 119,
+   "old": 150,
+   "url": "https://elhekmaonline.com/products/هانيويل-عسل-الكستناء-المر-500-جم-قطعتين",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/e669966c-5a34-4cc7-ba90-e993af872330.jpg",
+   "pid": "6946dacd-6843-48f9-8043-3d79a2c5bf8f"
+  },
+  {
+   "id": "p6-22",
+   "page": 6,
+   "box": [
+    8,
+    48,
+    28,
+    63
+   ],
+   "kind": "product",
+   "title": "هانيويل عسل الغابة السوداء (قطعتين)",
+   "price": 97,
+   "old": 130,
+   "url": "https://elhekmaonline.com/products/هانيويل-عسل-الغابه-السوداء-500-جرام-قطعتين",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/7977d7c6-58d0-4245-9eb0-c494caec9c8d.jpg",
+   "pid": "71256b05-5c42-46a7-b12a-9b5f8d4e480f"
+  },
+  {
+   "id": "p6-23",
+   "page": 6,
+   "box": [
+    73,
+    48,
+    92,
+    63
+   ],
+   "kind": "product",
+   "title": "هانيويل عسل الحبة السوداء (قطعتين)",
+   "price": 69,
+   "old": 90,
+   "url": "https://elhekmaonline.com/products/هانيويل-عسل-الحبة-السوداء-500-جم-قطعتين",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/422b0745-1b2a-46ad-8ee7-c0d14061edc3.jpg",
+   "pid": "bf465867-bb94-4c15-a969-7ebb7002069c"
+  },
+  {
+   "id": "p6-24",
+   "page": 6,
+   "box": [
+    7,
+    67,
+    65,
+    91
+   ],
+   "kind": "product",
+   "title": "باقة فيفاء مشروبات طبيعية (بردقوش + بابونج + بقدونس وكرفس)",
+   "price": 33,
+   "old": 48.9,
+   "url": "https://elhekmaonline.com/products/باقة-فيفاء-مشروب-البقدونس-والكرفس-25-كيس-فيفاء-مشروب-البابونج-25-كيس-فيفاء-مشروب-البابونج-واليانسون-25-كيس",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/c21d8799-05f9-44ec-9beb-dd4a8827f35a.jpg",
+   "pid": "bd6b753e-282c-4190-bcd0-c8c559560e2e"
+  },
+  {
+   "id": "p7-25",
+   "page": 7,
+   "box": [
+    10,
+    8,
+    56,
+    34
+   ],
+   "kind": "product",
+   "title": "باقة فيفاء الشيلاجيت + هيميرا للراحة من الشد العضلي",
+   "price": 165,
+   "old": 318.99,
+   "url": "https://elhekmaonline.com/products/magnesium-massage-and-shilajit-bundle",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/3bafcdd2-2005-41f2-a7bd-f84c3e7b9c5b.jpg",
+   "pid": "090283ea-98ff-4263-87e1-cce9d8a40eaf"
+  },
+  {
+   "id": "p7-26",
+   "page": 7,
+   "box": [
+    24,
+    34,
+    90,
+    57
+   ],
+   "kind": "product",
+   "title": "باقة بالسراي عسل المكا + سايد الجينسنج الأحمر + إكس بوند بخاخ",
+   "price": 299,
+   "old": 528,
+   "url": "https://elhekmaonline.com/products/باقة-سايد-سائل-الجينسنج-الأحمر-الكوري-الذهبي30جم-بالسراي-عسل-المكا-43-جم-اكس-بوند-بخاخ-الجينسنج-والارجنين-50-مل",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/a9f83869-ea68-44e7-b2d0-8a116b2f9049.jpg",
+   "pid": "85abcd21-c710-4ade-8a8e-b3d1b5baacb2"
+  },
+  {
+   "id": "p8-28",
+   "page": 8,
+   "box": [
+    5,
+    18,
+    38,
+    57
+   ],
+   "kind": "product",
+   "title": "باقة كنوز فيتنس جهاز سير + دازي ميزان إلكتروني",
+   "price": 1499,
+   "old": 2356.99,
+   "url": "https://elhekmaonline.com/products/باقة-كنوز-فيتنس-جهاز-سير-120-كجم-دازي-ميزان-الكتروني-بلوتوث",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/edde7e84-bb0b-4468-b6c5-74ff302ed2c6.jpg",
+   "pid": "8bb9efda-3e60-4192-81a4-1e1e1478f06e"
+  },
+  {
+   "id": "p8-29",
+   "page": 8,
+   "box": [
+    58,
+    18,
+    96,
+    57
+   ],
+   "kind": "product",
+   "title": "باقة كنوز الدراجة الرياضية + دازي ميزان إلكتروني",
+   "price": 599,
+   "old": 808,
+   "url": "https://elhekmaonline.com/products/باقة-دازي-ميزان-الكتروني-بلوتوث-كنوز-الدراجة-الرياضيه",
+   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/a6563364-7138-4536-908a-c2ec28280a5f.jpg",
+   "pid": "1a9d9490-f08f-484f-8fd5-a24a82ec88dd"
+  },
+  {
+   "id": "p5-g1",
+   "page": 5,
+   "box": [
+    18,
+    33,
+    86,
+    38
+   ],
+   "kind": "goto",
+   "target": 4,
+   "title": "الهدف 1"
+  },
+  {
+   "id": "p5-g2",
+   "page": 5,
+   "box": [
+    18,
+    38,
+    86,
+    43
+   ],
+   "kind": "goto",
+   "target": 3,
+   "title": "الهدف 2"
+  },
+  {
+   "id": "p5-g3",
+   "page": 5,
+   "box": [
+    18,
+    43,
+    86,
+    48
+   ],
+   "kind": "goto",
+   "target": 6,
+   "title": "الهدف 3"
+  },
+  {
+   "id": "p5-g4",
+   "page": 5,
+   "box": [
+    18,
+    48,
+    86,
+    53
+   ],
+   "kind": "goto",
+   "target": 6,
+   "title": "الهدف 4"
+  },
+  {
+   "id": "p5-g5",
+   "page": 5,
+   "box": [
+    18,
+    53,
+    86,
+    58
+   ],
+   "kind": "goto",
+   "target": 7,
+   "title": "الهدف 5"
+  },
+  {
+   "id": "p5-g6",
+   "page": 5,
+   "box": [
+    18,
+    58,
+    86,
+    63
+   ],
+   "kind": "goto",
+   "target": 8,
+   "title": "الهدف 6"
+  },
+  {
+   "id": "p8-x1",
+   "page": 8,
+   "box": [
+    8,
+    64,
+    25,
+    79
+   ],
+   "kind": "app",
+   "title": "حمّل تطبيق الحكمة"
+  }
+ ]
+}

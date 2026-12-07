@@ -1,5 +1,4 @@
 __pycache__/
 *.pyc
-# edition data stays off GitHub until the edition goes live
-data/
+# the hotspot spec stays local; data/ is published while the edition is visible
 tools/offers_spec.py
