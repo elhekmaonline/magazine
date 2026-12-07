@@ -417,7 +417,9 @@
         var im = bookEl.querySelector('.hkm-page[data-page="' + p + '"]>img'); if (im && im.loading === 'lazy') im.loading = 'eager';
       });
     }
+    var pendingGo = 0;
     function go(p) {
+      if (wide() && !flip) { pendingGo = p; return; }   // the book is still loading: turn to the page once it is ready
       if (flip && wide()) { var i = Math.max(0, Math.min(N - 1, N - p)); flip.turnToPage(i); show(flip.getCurrentPageIndex()); window.scrollTo({ top: root.getBoundingClientRect().top + window.scrollY - stickyTop() - 10, behavior: 'smooth' }); }
       else { var tEl = document.getElementById('hkm-p' + p); if (tEl) { stickyTop(); tEl.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' }); } }
     }
@@ -432,6 +434,7 @@
       flip.loadFromHTML(bookEl.querySelectorAll('.hkm-page'));
       flip.on('flip', function (e) { show(e.data); });
       show(N - 1);
+      if (pendingGo) { var pg0 = pendingGo; pendingGo = 0; setTimeout(function () { go(pg0); }, 50); }
       desk.querySelector('.next').onclick = function () { flip.flipPrev(); };   // reading order is right-to-left
       desk.querySelector('.prev').onclick = function () { flip.flipNext(); };
     }
