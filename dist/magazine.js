@@ -498,6 +498,7 @@
     function pageNode(n, view, w) {
       var d = el('div', 'hkm-page'); d.setAttribute('data-page', n);
       var im = el('img'); im.src = sized(srcs[n - 1], w); im.alt = 'صفحة ' + n + ' من مجلة الحكمة'; im.loading = n <= 2 || view === 'zoom' ? 'eager' : 'lazy'; if (n === 1) try { im.fetchPriority = 'high'; } catch (x) {} im.decoding = 'async'; im.draggable = false;
+      if (view === 'list' && /media\.zid\.store/.test(media(srcs[n - 1]))) { im.srcset = [900, 1200, 1600].map(function (x) { return sized(srcs[n - 1], x) + ' ' + x + 'w'; }).join(', '); im.sizes = '(max-width: 600px) calc(100vw - 32px), 600px'; }   // sharp on 2x/3x phones
       im.width = w; im.height = Math.round(w * R); d.appendChild(im);
       if (view !== 'zoom') {   // tap/click the page itself (not a product) to zoom; on the flip book a drag turns the page instead
         var sx = 0, sy = 0;
