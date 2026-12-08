@@ -180,6 +180,7 @@
     '.hkm-sheet.closing,.hkm-drw.closing{display:block}.hkm-sheet.closing .box{animation:hkmdown .2s cubic-bezier(.3,0,1,1) forwards}.hkm-drw.closing .box{animation:hkmout .2s cubic-bezier(.3,0,1,1) forwards}.hkm-sheet.closing .hkm-bg,.hkm-drw.closing .hkm-bg{animation:hkmfadeout .2s forwards}',
     '@keyframes hkmdown{to{transform:translateY(100%)}}@keyframes hkmout{to{transform:translateX(100%)}}@keyframes hkmfadeout{to{opacity:0}}@media (min-width:900px){.hkm-sheet.closing .box{animation:hkmfadeout .18s forwards}}',
     '.hkm-sheet .box .hkm-x.qh:focus-visible,.hkm-sib .it:focus-visible,.hkm-it .nm:focus-visible,.hkm-sheet .qty button:focus-visible,.hkm-lb .hd button:focus-visible,.hkm-toast button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(31,111,63,.35)!important}',
+    '.hkm-sibwrap{position:relative}.hkm-sibnav{display:none;position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;border:1px solid ' + C.line + ';background:#fff;color:' + C.ink + ';align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14);z-index:2;transition:opacity .15s,color .15s}.hkm-sibnav:hover{color:' + C.green + ';border-color:' + C.green + '}.hkm-sibnav[disabled]{opacity:0;pointer-events:none}.hkm-sibnav.prev{right:-8px}.hkm-sibnav.next{left:-8px}.hkm-sibwrap.scrolls .hkm-sibnav{display:flex}.hkm-sibnav:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(31,111,63,.35)}',
     '.hkm-sib{margin-top:16px;border-top:1px solid ' + C.line + ';padding-top:12px}.hkm-sib h5{margin:0 0 8px;font-size:13.5px;color:' + C.green + '}.hkm-sib .hkm-sibrow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.hkm-sib .hkm-sibrow::-webkit-scrollbar{display:none}',
     '.hkm-sib .it{flex:0 0 132px;display:flex;flex-direction:column;gap:4px;text-align:right;border:1px solid ' + C.line + ';border-radius:14px;background:#fff;padding:8px;cursor:pointer;font:inherit}.hkm-sib .it img{width:64px!important;height:64px;object-fit:contain;align-self:center}.hkm-sib .it span{font-size:12px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:' + C.ink + '}.hkm-sib .it b{font-weight:400}.hkm-sib .it .hkm-was,.hkm-sib .it .hkm-off{display:none}',
     '.hkm-lstd .ft .sv{background:' + C.green2 + ';color:' + C.green + ';font-weight:700;font-size:13.5px;border-radius:12px;padding:8px 12px;text-align:center}',
@@ -367,6 +368,14 @@
       if (sib.length) {
         var sp = el('div', 'hkm-sib', '<h5>من نفس الصفحة</h5><div class="hkm-sibrow"></div>'), row = sp.querySelector('.hkm-sibrow');
         sib.forEach(function (x) { var t = el('button', 'it', (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy" width="64" height="64">' : '') + '<span>' + esc(x.title) + '</span><b>' + priceHTML(priceOf(x, null)) + '</b>'); t.type = 'button'; t.onclick = function () { track('magazine_product_preview', { magazine_page: x.page, item_name: x.title, magazine_view: 'same_page' }); openSheet(x, 'same_page'); }; row.appendChild(t); });
+        var wrapS = el('div', 'hkm-sibwrap'); row.parentNode.insertBefore(wrapS, row); wrapS.appendChild(row);
+        var bPrev = el('button', 'hkm-sibnav prev', I.r), bNext = el('button', 'hkm-sibnav next', I.l);
+        bPrev.type = bNext.type = 'button'; bPrev.setAttribute('aria-label', 'المنتجات السابقة'); bNext.setAttribute('aria-label', 'المنتجات التالية');
+        wrapS.appendChild(bPrev); wrapS.appendChild(bNext);
+        var step = function (dir) { row.scrollBy({ left: dir * -Math.max(140, row.clientWidth * 0.8), behavior: RM ? 'auto' : 'smooth' }); };   // RTL: "next" moves left
+        bNext.onclick = function () { step(1); }; bPrev.onclick = function () { step(-1); };
+        var navState = function () { var max = row.scrollWidth - row.clientWidth, x = Math.abs(row.scrollLeft); wrapS.classList.toggle('scrolls', max > 4); bPrev.disabled = x < 4; bNext.disabled = x > max - 4; };
+        row.addEventListener('scroll', navState, { passive: true }); setTimeout(navState, 60); setTimeout(navState, 400);
         body.querySelector('.qd').appendChild(sp);
       }
       body.parentNode.scrollTop = 0;
