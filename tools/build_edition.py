@@ -54,6 +54,10 @@ for i, o in enumerate(OFFERS, 1):
         continue                      # no product on Zid yet: no hotspot (no dead link)
     hs.append(dict(id=f'p{o["page"]}-{i:02d}', page=o['page'], box=list(o['box']), kind='product', title=o['title'],
                    price=o['printed'][0], old=o['printed'][1], url=p.html_url, img=thumb(p), pid=p.id, **({'avail': o['avail']} if o.get('avail') else {})))
+    if o.get('alt_sku'):                # one offer, several scents/colours: each one the store sells becomes a choice
+        vs = [p] + [m.iloc[0] for k in o['alt_sku'] for m in [z[z.sku.astype(str) == k]] if not m.empty]
+        hs[-1]['variants'] = [dict(title=v['name.ar'], url=v.html_url, img=thumb(v), pid=v.id) for v in vs]
+
 for k, (box, tgt) in enumerate(GOALS, 1):
     hs.append(dict(id=f'p5-g{k}', page=5, box=list(box), kind='goto', target=tgt, title=f'الهدف {k}'))
 for k, e in enumerate(EDITION.pop('extra'), 1):

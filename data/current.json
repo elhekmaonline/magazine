@@ -17,6 +17,25 @@
   "https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/6459c38c-f85a-4764-b191-da5d9f2e60a2.jpg"
  ],
  "app": "https://elhekmaonline.com/?go=app&utm_source=magazine&utm_medium=web&utm_campaign=magazine",
+ "sections": {
+  "2": "العناية بالبشرة",
+  "3": "باقات البشرة",
+  "4": "العناية بالشعر",
+  "5": "أهداف 2027",
+  "6": "العسل والمختوم",
+  "7": "الصحة والطاقة",
+  "8": "الرياضة"
+ },
+ "sections_short": {
+  "1": "الغلاف",
+  "2": "البشرة",
+  "3": "باقات",
+  "4": "الشعر",
+  "5": "أهدافك",
+  "6": "العسل",
+  "7": "الصحة",
+  "8": "الرياضة"
+ },
  "hotspots": [
   {
    "id": "p2-01",
@@ -324,7 +343,33 @@
    "old": null,
    "url": "https://elhekmaonline.com/products/seven-green-black-polygonum-shampoo-bar-120g",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/7cef0a1d-d720-41d7-affe-340d4fd7d5b0.jpg",
-   "pid": "5355fd69-676e-4e12-a790-0e90270f94ad"
+   "pid": "5355fd69-676e-4e12-a790-0e90270f94ad",
+   "variants": [
+    {
+     "title": "سفن جرين صابونة شامبو اسود نبات البوليغونم 120 جم",
+     "url": "https://elhekmaonline.com/products/seven-green-black-polygonum-shampoo-bar-120g",
+     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/7cef0a1d-d720-41d7-affe-340d4fd7d5b0.jpg",
+     "pid": "5355fd69-676e-4e12-a790-0e90270f94ad"
+    },
+    {
+     "title": "سفن جرين صابون شامبو للرجال بالعشب الطبيعي 120 جم",
+     "url": "https://elhekmaonline.com/products/seven-green-mens-natural-herbal-shampoo-bar-120g",
+     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/0bd44f57-44c7-4a19-a680-243474176375.jpg",
+     "pid": "e864c85f-2c66-4a38-afad-612c9fec8dfa"
+    },
+    {
+     "title": "سفن جرين صابون شامبو الطبيعة للتحكم بالزيوت 120 جم",
+     "url": "https://elhekmaonline.com/products/seven-green-natural-oil-control-shampoo-bar-120g",
+     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/d14a15c0-4a81-4469-a6d1-52fe71f55f9d.jpg",
+     "pid": "1cf4599a-7d4e-415d-b718-948022fc0b7d"
+    },
+    {
+     "title": "سفن جرين صابونة الشعر بالاعشاب الصينية 120 جم",
+     "url": "https://elhekmaonline.com/products/Seven-Green-Chinese-Herbal-Hair-Soap-120g",
+     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/f16a436d-2b6a-4cd5-b177-63ccff04b608.jpg",
+     "pid": "6adcd396-480c-41be-97a6-abae834c25c9"
+    }
+   ]
   },
   {
    "id": "p6-19",
@@ -570,24 +615,5 @@
    "kind": "app",
    "title": "حمّل تطبيق الحكمة"
   }
- ],
- "sections": {
-  "2": "العناية بالبشرة",
-  "3": "باقات البشرة",
-  "4": "العناية بالشعر",
-  "5": "أهداف 2027",
-  "6": "العسل والمختوم",
-  "7": "الصحة والطاقة",
-  "8": "الرياضة"
- },
- "sections_short": {
-  "1": "الغلاف",
-  "2": "البشرة",
-  "3": "باقات",
-  "4": "الشعر",
-  "5": "أهدافك",
-  "6": "العسل",
-  "7": "الصحة",
-  "8": "الرياضة"
- }
+ ]
 }
