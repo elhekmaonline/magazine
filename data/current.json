@@ -64,7 +64,12 @@
     9.44,
     13.85
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "bl",
+   "dot_at": [
+    14,
+    29
+   ]
   },
   {
    "id": "p2-02",
@@ -93,7 +98,12 @@
     8.49,
     13.82
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "br",
+   "dot_at": [
+    87,
+    28
+   ]
   },
   {
    "id": "p2-03",
@@ -122,7 +132,12 @@
     36.68,
     14.13
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "bl",
+   "dot_at": [
+    7,
+    58.5
+   ]
   },
   {
    "id": "p2-04",
@@ -151,7 +166,12 @@
     45.1,
     12.99
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "br",
+   "dot_at": [
+    84,
+    64
+   ]
   },
   {
    "id": "p2-05",
@@ -169,7 +189,6 @@
    "url": "https://elhekmaonline.com/products/Embryolisse-Daily-Face-Moisturizing-Cream-with-Hyaluronic-75ml",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/ac6e9056-4440-48fe-8099-fa010157498b.jpg",
    "pid": "2502d17d-c9a4-44e5-b9ec-17c7bb8f70c1",
-   "dot": "bl",
    "price_box": [
     17.62,
     62.32,
@@ -181,7 +200,12 @@
     65.37,
     12.46
    ],
-   "price_bg": "#ee158c"
+   "price_bg": "#ee158c",
+   "dot": "bl",
+   "dot_at": [
+    11,
+    88
+   ]
   },
   {
    "id": "p2-06",
@@ -210,7 +234,12 @@
     61.4,
     12.49
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "tr",
+   "dot_at": [
+    42,
+    52.5
+   ]
   },
   {
    "id": "p2-07",
@@ -228,7 +257,6 @@
    "url": "https://elhekmaonline.com/products/K-Secret-Seoul-1988-Ginseng-Retinal-Serum-30ml",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/4da4f02a-28e0-4bd3-8326-c95012754fad.webp",
    "pid": "dbe3f899-f0a7-4daa-b9af-e10912428165",
-   "dot": "bl",
    "price_box": [
     45.62,
     66.06,
@@ -240,7 +268,12 @@
     69.27,
     12.38
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "bl",
+   "dot_at": [
+    43,
+    94.5
+   ]
   },
   {
    "id": "p2-08",
@@ -258,7 +291,6 @@
    "url": "https://elhekmaonline.com/products/IM-Sure-For-My-Skin-Ampoule-30-ml",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/01a91574-5257-4606-a639-cdb4a0487bab.jpg",
    "pid": "603c6e78-3c25-4c68-bdd3-10284e3405aa",
-   "dot": "bl",
    "price_box": [
     64.0,
     64.32,
@@ -270,7 +302,12 @@
     67.52,
     12.38
    ],
-   "price_bg": "#ee158c"
+   "price_bg": "#ee158c",
+   "dot": "bl",
+   "dot_at": [
+    58,
+    84.5
+   ]
   },
   {
    "id": "p2-09",
@@ -288,7 +325,6 @@
    "url": "https://elhekmaonline.com/products/Equal-Berry-Vitamin-C-Brightening-Serum",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/51f5c44a-e505-4924-9a66-eb615b42396a.png",
    "pid": "18005b3c-2a74-479a-b8f0-f727b09e2a88",
-   "dot": "bl",
    "price_box": [
     73.62,
     70.8,
@@ -300,7 +336,12 @@
     73.86,
     12.33
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "bl",
+   "dot_at": [
+    64.5,
+    94.5
+   ]
   },
   {
    "id": "p3-10",
@@ -329,7 +370,12 @@
     11.63,
     15.24
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "bl",
+   "dot_at": [
+    32.5,
+    31
+   ]
   },
   {
    "id": "p3-11",
@@ -358,7 +404,12 @@
     37.46,
     13.5
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "bl",
+   "dot_at": [
+    8.5,
+    62
+   ]
   },
   {
    "id": "p3-12",
@@ -387,7 +438,12 @@
     69.74,
     13.51
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "bl",
+   "dot_at": [
+    6.5,
+    91.5
+   ]
   },
   {
    "id": "p3-13",
@@ -416,7 +472,12 @@
     69.53,
     13.57
    ],
-   "price_bg": "#ee148c"
+   "price_bg": "#ee148c",
+   "dot": "bl",
+   "dot_at": [
+    52.5,
+    92
+   ]
   },
   {
    "id": "p4-14",
@@ -434,7 +495,6 @@
    "url": "https://elhekmaonline.com/products/باقة-كارسيل-ماسك-الشعر-بالكولاجين-والمكا-دازي-شامبو-الارجان-دازي-زيت-الشعر-الطبيعي-لتطويل-الشعر-فرشة-شامبو-سيليكون-لتدليك-فروة-الرأس",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/b3260775-e748-4ea7-96bf-86b4ece620ab.jpg",
    "pid": "c888d9e4-db4a-45be-97a8-200c09a0a0b7",
-   "dot": "bl",
    "price_box": [
     46.5,
     5.93,
@@ -446,7 +506,12 @@
     10.22,
     16.8
    ],
-   "price_bg": "#ed5c9f"
+   "price_bg": "#ed5c9f",
+   "dot": "bl",
+   "dot_at": [
+    31.5,
+    23.5
+   ]
   },
   {
    "id": "p4-15",
@@ -475,7 +540,12 @@
     41.47,
     16.93
    ],
-   "price_bg": "#ed5c9f"
+   "price_bg": "#ed5c9f",
+   "dot": "bl",
+   "dot_at": [
+    13,
+    60
+   ]
   },
   {
    "id": "p4-16",
@@ -504,7 +574,12 @@
     76.6,
     12.13
    ],
-   "price_bg": "#ed5c9f"
+   "price_bg": "#ed5c9f",
+   "dot": "br",
+   "dot_at": [
+    35.5,
+    95.5
+   ]
   },
   {
    "id": "p4-17",
@@ -533,7 +608,12 @@
     77.14,
     12.13
    ],
-   "price_bg": "#ed5c9f"
+   "price_bg": "#ed5c9f",
+   "dot": "tr",
+   "dot_at": [
+    54.5,
+    68
+   ]
   },
   {
    "id": "p4-18",
@@ -588,7 +668,12 @@
     61.4,
     9.88
    ],
-   "price_bg": "#ed5d9f"
+   "price_bg": "#ed5d9f",
+   "dot": "br",
+   "dot_at": [
+    91.5,
+    87.5
+   ]
   },
   {
    "id": "p6-19",
@@ -617,7 +702,12 @@
     10.4,
     16.49
    ],
-   "price_bg": "#8dc73f"
+   "price_bg": "#8dc73f",
+   "dot": "bl",
+   "dot_at": [
+    42,
+    29
+   ]
   },
   {
    "id": "p6-20",
@@ -635,7 +725,6 @@
    "url": "https://elhekmaonline.com/products/هانيويل-عسل-الكستناء-المر-500-جم-قطعتين",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/e669966c-5a34-4cc7-ba90-e993af872330.jpg",
    "pid": "6946dacd-6843-48f9-8043-3d79a2c5bf8f",
-   "dot": "tr",
    "price_box": [
     11.12,
     29.93,
@@ -647,7 +736,12 @@
     34.04,
     16.49
    ],
-   "price_bg": "#8dc73f"
+   "price_bg": "#8dc73f",
+   "dot": "br",
+   "dot_at": [
+    35.5,
+    51
+   ]
   },
   {
    "id": "p6-22",
@@ -665,7 +759,6 @@
    "url": "https://elhekmaonline.com/products/هانيويل-عسل-الغابه-السوداء-500-جرام-قطعتين",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/7977d7c6-58d0-4245-9eb0-c494caec9c8d.jpg",
    "pid": "71256b05-5c42-46a7-b12a-9b5f8d4e480f",
-   "dot": "tr",
    "price_box": [
     5.5,
     41.24,
@@ -677,7 +770,12 @@
     45.34,
     16.52
    ],
-   "price_bg": "#8dc73f"
+   "price_bg": "#8dc73f",
+   "dot": "br",
+   "dot_at": [
+    28,
+    66
+   ]
   },
   {
    "id": "p6-23",
@@ -706,7 +804,12 @@
     45.34,
     16.49
    ],
-   "price_bg": "#8dc73f"
+   "price_bg": "#8dc73f",
+   "dot": "bl",
+   "dot_at": [
+    70,
+    63
+   ]
   },
   {
    "id": "p6-24",
@@ -735,7 +838,12 @@
     71.99,
     16.48
    ],
-   "price_bg": "#8dc73f"
+   "price_bg": "#8dc73f",
+   "dot": "tl",
+   "dot_at": [
+    5.5,
+    67
+   ]
   },
   {
    "id": "p7-25",
@@ -764,7 +872,12 @@
     12.04,
     16.49
    ],
-   "price_bg": "#f7941d"
+   "price_bg": "#f7941d",
+   "dot": "bl",
+   "dot_at": [
+    10,
+    35.5
+   ]
   },
   {
    "id": "p7-26",
@@ -793,7 +906,12 @@
     32.39,
     16.49
    ],
-   "price_bg": "#f7941d"
+   "price_bg": "#f7941d",
+   "dot": "bl",
+   "dot_at": [
+    24,
+    57
+   ]
   },
   {
    "id": "p8-28",
@@ -822,7 +940,12 @@
     24.82,
     21.6
    ],
-   "price_bg": "#ed5c9f"
+   "price_bg": "#ed5c9f",
+   "dot": "br",
+   "dot_at": [
+    33.5,
+    55.5
+   ]
   },
   {
    "id": "p8-29",
@@ -840,7 +963,6 @@
    "url": "https://elhekmaonline.com/products/باقة-دازي-ميزان-الكتروني-بلوتوث-كنوز-الدراجة-الرياضيه",
    "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/a6563364-7138-4536-908a-c2ec28280a5f.jpg",
    "pid": "1a9d9490-f08f-484f-8fd5-a24a82ec88dd",
-   "dot": "tr",
    "price_box": [
     58.75,
     19.16,
@@ -852,7 +974,12 @@
     24.77,
     21.58
    ],
-   "price_bg": "#ed5c9f"
+   "price_bg": "#ed5c9f",
+   "dot": "bl",
+   "dot_at": [
+    62.5,
+    55.5
+   ]
   },
   {
    "id": "p5-g1",

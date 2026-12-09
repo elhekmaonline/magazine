@@ -62,14 +62,59 @@ for k, (box, tgt) in enumerate(GOALS, 1):
     hs.append(dict(id=f'p5-g{k}', page=5, box=list(box), kind='goto', target=tgt, title=f'الهدف {k}'))
 for k, e in enumerate(EDITION.pop('extra'), 1):
     hs.append(dict(id=f'p{e["page"]}-x{k}', page=e['page'], box=e['box'], kind=e['kind'], title=e['title']))
-DOT = {'p4-14': 'bl', 'p8-29': 'tr', 'p2-08': 'bl', 'p2-07': 'bl', 'p2-09': 'bl', 'p6-20': 'tr', 'p6-22': 'tr', 'p2-05': 'bl'}   # corner of the + marker: bl/tr/br keep it off printed text and off the price stamps
-BOX = {'p4-16': [4, 80, 31, 94], 'p2-05': [14, 68, 25, 88]}   # boxes adjusted after review (8 Dec)   # marker corner where top-left hides printed text
+DOT_MANUAL = {}   # id -> 'bl' | 'br' | 'tl' | 'tr': hand override of the automatic corner below
+BOX = {'p4-16': [4, 80, 31, 94], 'p2-05': [14, 68, 25, 88]}   # boxes adjusted after review (8 Dec)
 PB = json.load(open(f'{HERE}/price_boxes.json', encoding='utf-8')) if os.path.exists(f'{HERE}/price_boxes.json') else {}   # tools/detect_price_boxes.py
 for h in hs:
-    if h['id'] in DOT: h['dot'] = DOT[h['id']]
     if h['id'] in BOX: h['box'] = BOX[h['id']]
     if h['kind'] == 'product' and h['id'] in PB:     # printed price roundel(s): the viewer paints a live price stamp over them
         h['price_box'] = PB[h['id']]['box']; h['price_circle'] = PB[h['id']]['circle']; h['price_bg'] = PB[h['id']]['bg']
+
+# R3: the "+" dot is a 24 px solid-green disc (+ 2 px white ring) centred on a BOTTOM corner of the hotspot box (half outside it), and must never sit on a price stamp.
+# Geometry is in page-width units (1 = page width; heights x ratio). Worst case page width is ~288 px (a 320 px phone), so the dot's radius incl. ring = 14 px = DOT_R.
+DOT_R = 14 / 288; PAD = 0.006; RATIO = EDITION['ratio']
+def _corner(box, c):
+    x0, y0, x1, y1 = box; return {'bl': (x0, y1), 'br': (x1, y1), 'tl': (x0, y0), 'tr': (x1, y0)}[c]
+def _clear(pt, h, placed):                   # smallest gap (page-width units) between a dot at pt and every stamp on the page / dot already placed
+    best = 9.0
+    for o in hs:
+        if o['page'] != h['page'] or o['kind'] != 'product' or 'price_circle' not in o: continue
+        cx, cy, d = o['price_circle']; r = d * 1.015 / 200 + 0.004     # stamp radius + its 2 px border
+        best = min(best, ((pt[0] / 100 - cx / 100) ** 2 + ((pt[1] - cy) * RATIO / 100) ** 2) ** .5 - r - DOT_R)
+    for q in placed:
+        best = min(best, ((pt[0] - q[0]) ** 2 + ((pt[1] - q[1]) * RATIO) ** 2) ** .5 / 100 - 2 * DOT_R)
+    x, y = pt; edge = min(x / 100, 1 - x / 100, y * RATIO / 100 - 0, (100 - y) * RATIO / 100) - DOT_R   # keep the whole dot inside the page
+    return min(best, edge + 0.002)
+try:                                          # printed content under a dot (text, packs): measured on the cached page art (tools/.cache/pN.jpg), so the dot lands on plain background
+    import numpy as np
+    from PIL import Image
+    ART = {}
+    def _ink(page, pt):
+        if page not in ART: ART[page] = np.asarray(Image.open(f'{HERE}/.cache/p{page}.jpg').convert('L'), dtype=float)
+        a = ART[page]; hh, ww = a.shape; r = int(DOT_R * ww * 0.92); cx, cy = int(pt[0] / 100 * ww), int(pt[1] / 100 * hh)
+        yy, xx = np.ogrid[:hh, :ww]; y0, y1, x0, x1 = max(0, cy - r), min(hh, cy + r), max(0, cx - r), min(ww, cx + r)
+        if y1 <= y0 or x1 <= x0: return 1.0
+        win = a[y0:y1, x0:x1]; m = ((xx[:, x0:x1] - cx) ** 2 + (yy[y0:y1] - cy) ** 2) <= r * r; v = win[m]
+        return float((abs(v - np.median(v)) > 38).mean())          # share of the disc that is NOT plain background
+except Exception:  # noqa: BLE001
+    def _ink(page, pt): return 0.0
+placed_by_page = {}
+STEPS = [-4.5, -3, -1.5, 0, 1.5, 3, 4.5]
+for h in sorted([h for h in hs if h['kind'] == 'product'], key=lambda h: (h['page'], h['box'][1], h['box'][0])):
+    placed = placed_by_page.setdefault(h['page'], [])
+    if h['id'] in DOT_MANUAL: c = DOT_MANUAL[h['id']]; pt = _corner(h['box'], c)
+    else:
+        best = None                                  # (score, corner, point): the bottom corner, nudged up to 4.5 % so the dot dodges printed labels, never onto a stamp
+        for c0 in ('bl', 'br', 'tl', 'tr'):
+            for dx in STEPS:
+                for dy in STEPS:
+                    q0 = _corner(h['box'], c0); q = (q0[0] + dx, q0[1] + dy)
+                    if _clear(q, h, placed) < PAD: continue
+                    sc = 4 * _ink(h["page"], q) + (0.15 if c0[0] == 't' else 0) + 0.01 * (abs(dx) + abs(dy)) / 1.5 + (0.01 if c0 in ('br', 'tr') else 0)
+                    if best is None or sc < best[0]: best = (sc, c0, q)
+        if best is None: best = (9, 'bl', _corner(h['box'], 'bl'))
+        c, pt = best[1], best[2]; print('  ', h['id'], c, [round(x, 1) for x in pt], 'ink', round(best[0], 2))
+    h['dot'] = c; h['dot_at'] = [round(pt[0], 1), round(pt[1], 1)]; placed.append(pt)
 EDITION['hotspots'] = hs
 os.makedirs(f'{ROOT}/data', exist_ok=True)
 json.dump(EDITION, open(f'{ROOT}/data/current.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)

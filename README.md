@@ -26,3 +26,6 @@ Each new edition only replaces `data/current.json` (+ the page images); between 
 
 ## Fonts
 Almarai (SIL Open Font License 1.1) is self-hosted in `assets/fonts/` (Arabic + Latin subsets, 400/700/800, copied from the Google Fonts files; licence in `OFL.txt`). The standalone `index.html` loads `assets/fonts/almarai.css`; on elhekmaonline.com the store's own Almarai is used (the viewer only forces the family on its own markup).
+
+## Links into a page
+`#p=N` (also the older `#hkm-pN`) opens the magazine at page N; the viewer keeps `#p=N` in the address bar while reading (replaceState, no history entries), so Back / reload / share return to the same page, and after coming back from the store the last page read is restored (hash, else sessionStorage).
