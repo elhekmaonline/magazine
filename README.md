@@ -23,3 +23,6 @@ Branch stands (printed once, Dec 2026) carry a QR to
 `https://elhekmaonline.github.io/magazine/?utm_source=qr&utm_medium=branch&utm_campaign=magazine`.
 Do not rename this repository (elhekmaonline/magazine) or the elhekmaonline organization, and do not disable GitHub Pages: every printed stand would break.
 Each new edition only replaces `data/current.json` (+ the page images); between editions show the "coming soon" teaser instead of an empty page.
+
+## Fonts
+Almarai (SIL Open Font License 1.1) is self-hosted in `assets/fonts/` (Arabic + Latin subsets, 400/700/800, copied from the Google Fonts files; licence in `OFL.txt`). The standalone `index.html` loads `assets/fonts/almarai.css`; on elhekmaonline.com the store's own Almarai is used (the viewer only forces the family on its own markup).
