@@ -19,16 +19,16 @@
   var ON_STORE = /(^|\.)elhekmaonline\.com$/.test(location.hostname);
   var QS = new URLSearchParams(location.search);
   var ENTRY = { source: QS.get('utm_source') || (document.referrer ? 'referral' : 'direct'), medium: QS.get('utm_medium') || (QS.get('utm_source') ? '' : 'none'), campaign: QS.get('utm_campaign') || 'magazine' };
-  function send(ev, o) {
+  function send(ev, o, beacon) {
     dl.push(o);
-    if (!ON_STORE && typeof window.gtag === 'function') { var g = {}; for (var k in o) if (k !== 'event') g[k] = o[k]; window.gtag('event', ev, g); }
+    if (!ON_STORE && typeof window.gtag === 'function') { var g = {}; for (var k in o) if (k !== 'event') g[k] = o[k]; if (beacon) g.transport_type = 'beacon'; window.gtag('event', ev, g); }
   }
-  function track(ev, p) {
+  function track(ev, p, beacon) {   // beacon: the page is about to navigate away (standalone: GA4 sends it with sendBeacon so the hit survives)
     try {
       var o = { event: ev, magazine: 'elhekma-magazine', magazine_edition: ED && ED.id, magazine_host: ON_STORE ? 'store' : 'standalone', magazine_entry_source: ENTRY.source, magazine_entry_medium: ENTRY.medium };
       for (var k in p) o[k] = p[k];
-      send(ev, o);
-      if (ev === 'select_promotion') { var c = {}; for (var j in o) c[j] = o[j]; c.event = 'magazine_product_click'; send('magazine_product_click', c); }
+      send(ev, o, beacon);
+      if (ev === 'select_promotion') { var c = {}; for (var j in o) c[j] = o[j]; c.event = 'magazine_product_click'; send('magazine_product_click', c, beacon); }
     } catch (x) {}
   }
   function shareUrl(u, content) { try { var x = new URL(u, location.href); ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { x.searchParams.delete(k); }); x.searchParams.set('utm_source', 'whatsapp'); x.searchParams.set('utm_medium', 'list_share'); x.searchParams.set('utm_campaign', 'magazine_' + ((ED && ED.id) || 'edition')); if (content) x.searchParams.set('utm_content', content); return x.toString(); } catch (e) { return u; } }
@@ -66,6 +66,8 @@
   };
 
   I.cart = lu(LU.cartplus, 18); I.bag = lu(LU.ext, 17); I.list = lu(LU.grid, 18); I.share = lu(LU.share, 18); I.x = lu(LU.x, 20, 2); I.check = lu(LU.check, 18, 2.4); I.search = lu(LU.search, 17); I.heart = lu(LU.heart, 18);
+  // new Saudi riyal sign, drawn here as a plain stroke path (own drawing), used as a mask so it takes the text colour
+  var SAR_URI = 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M15.5 2.5v14.2c0 1.7-1.1 2.8-2.8 2.8H7'/><path d='M3.5 11.6l16.5-3.9M3.5 16.4l16.5-3.9'/></svg>") + '")';
   var CSS = [
     '.hkm-on .blog-title{display:none!important}.hkm-on .blog-text{margin-top:8px!important}',
     '.hkm{direction:rtl;color:' + C.ink + ';max-width:1440px;margin:0 auto;-webkit-font-smoothing:antialiased;overflow-x:clip}',
@@ -196,6 +198,15 @@
     '.hkm-lstd .ft .hkm-add{height:50px;font-size:15px;border-radius:14px}.hkm-wa{height:50px;border-radius:14px;border:0;background:#fff;border:1.5px solid ' + C.green + '!important;color:' + C.green + ';font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}',
     '.hkm-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:48px 24px;color:' + C.mute + '}.hkm-empty svg{color:' + C.pink + ';opacity:.6}.hkm-empty b{color:' + C.ink + ';font-size:16px}.hkm-empty span{font-size:13.5px;line-height:1.7}',
     '.hkm-note{text-align:center;color:' + C.mute + ';font-size:12px;margin:12px 0 0}',
+    // price stamps: live HTML price laid over the printed roundel (diameter / position come from the page art, text scales with the page width)
+    '.hkm-stamp{position:absolute;z-index:3;width:calc(var(--d,.12)*100%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);margin:0;padding:0;min-height:0!important;min-width:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:Almarai,Tahoma,Arial,sans-serif;font-weight:800;font-size:max(13px,calc(var(--pw,360px)*var(--d,.12)*.36*var(--k,1)));line-height:1.08;text-shadow:0 1px 2px rgba(0,0,0,.35);text-align:center;direction:rtl;cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent;outline:none}',
+    '.hkm-stamp:after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%);border-radius:50%}',
+    '.hkm-stamp .n{display:inline-flex;align-items:center;gap:.14em;white-space:nowrap}.hkm-stamp bdi{unicode-bidi:isolate}.hkm-stamp del{font-size:max(9px,.56em);font-weight:700;opacity:.88;text-decoration:line-through;text-decoration-thickness:.09em;line-height:1;white-space:nowrap}',
+    '.hkm-sar{display:inline-block;width:.7em;height:.7em;background:currentColor;-webkit-mask:' + SAR_URI + ' center/contain no-repeat;mask:' + SAR_URI + ' center/contain no-repeat;flex:none}',
+    '.hkm-stamp .b{font-size:max(8.5px,.46em);font-weight:800;line-height:1;background:rgba(255,255,255,.94);color:' + C.green + ';border-radius:99px;padding:.18em .55em;margin-top:.2em;text-shadow:none;white-space:nowrap}',
+    '.hkm-stamp:hover,.hkm-stamp.hl{box-shadow:0 0 0 3px ' + C.green + ',0 3px 12px rgba(0,0,0,.35)}.hkm-stamp:focus-visible{outline:3px solid ' + C.green + ';outline-offset:3px}',
+    '.hkm-seen .hkm-stamp{animation:hkmstamp .32s cubic-bezier(.34,1.56,.64,1) both}@keyframes hkmstamp{from{transform:translate(-50%,-50%) scale(.6);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}',
+    '@media (prefers-reduced-motion:reduce){.hkm-seen .hkm-stamp{animation:none}}',
     '.hkm:fullscreen{background:#fff;padding:16px 20px;overflow:auto;max-width:none}'
   ].join('');
 
@@ -237,7 +248,7 @@
   function mount(box, data, pageImgs) {
     ED = data; box.style.minHeight = '';
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (x) {}
-    if (!ON_STORE) { (data.hotspots || []).forEach(function (h) { if (h.url) h.url = utm(h.url, h.id); }); if (data.branches_url) data.branches_url = utm(data.branches_url, 'branches'); if (data.app) data.app = utm(data.app, 'app'); }
+    if (!ON_STORE) { (data.hotspots || []).forEach(function (h) { if (h.url) h.url = utm(h.url, h.id); (h.variants || []).forEach(function (v) { if (v.url) v.url = utm(v.url, h.id); }); }); if (data.branches_url) data.branches_url = utm(data.branches_url, 'branches'); if (data.app) data.app = utm(data.app, 'app'); }
     var srcs = pageImgs && pageImgs.length ? pageImgs : data.pages;
     var match = srcs.length === data.pages.length && data.pages.every(function (u, k) { return srcs[k].split('?')[0].indexOf(u.split('/').pop().split('.')[0]) > -1; });
     var end = new Date(data.valid_to + 'T23:59:59+03:00'), expired = new Date() > end;
@@ -286,7 +297,7 @@
       tstate(priceOf(h, null), NOCART());
       var multi = h.variants && h.variants.length > 1;
       if (multi) { tb.className = 'hkm-add'; tb.innerHTML = 'اختر من <bdi>' + h.variants.length + '</bdi> أنواع'; tb.onclick = function () { openSheet(h, 'tooltip'); }; }
-      if (!multi) tb.onclick = function () { if (tb.classList.contains('br')) return goBranches(h, 'tooltip'); if (tb.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: 'tooltip', item_name: h.title, magazine_page: h.page }); goto(h.url); return; } addToCart(h, tb, 'tooltip'); };
+      if (!multi) tb.onclick = function () { if (tb.classList.contains('br')) return goBranches(h, 'tooltip'); if (tb.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: 'tooltip', item_name: h.title, magazine_page: h.page }, true); goto(h.url); return; } addToCart(h, tb, 'tooltip'); };
       tip.querySelector('.hkm-sec').onclick = function () { openSheet(h, 'tooltip'); };
       live(h).then(function (p) { if (tip.__h === h.id) { var pr = priceOf(h, p); tip.querySelector('.pz').innerHTML = priceHTML(pr); if (!multi) tstate(pr, true); } });
       tip.__h = h.id; tip.className = 'hkm-tipbox on';
@@ -309,7 +320,7 @@
       sv.onclick = function (ev) { ev.stopPropagation(); var on = toggleList(h, slot); sv.classList.toggle('on', on); sv.setAttribute('aria-pressed', on); sv.setAttribute('aria-label', on ? 'احذف من قائمتي' : 'احفظ في قائمتي'); };
       b.onclick = function () {
         if (b.classList.contains('br')) return goBranches(h, slot);
-        if (b.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: slot, item_name: h.title, magazine_page: h.page }); goto(h.url); return; }
+        if (b.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: slot, item_name: h.title, magazine_page: h.page }, true); goto(h.url); return; }
         addToCart(h, b, slot);
       };
       function state(pr, final) {   // button: add to cart / branches only / view (product not live yet)
@@ -320,7 +331,7 @@
       }
       state(priceOf(h, null), NOCART());
       whenVisible(d, function () { live(h).then(function (p) { var pr = priceOf(h, p); d.querySelector('.pz').innerHTML = priceHTML(pr); state(pr, true); }); });
-      [].forEach.call(d.querySelectorAll('a'), function (a) { a.addEventListener('click', function () { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: slot, item_name: h.title, magazine_page: h.page }); }); });
+      [].forEach.call(d.querySelectorAll('a'), function (a) { a.addEventListener('click', function () { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: slot, item_name: h.title, magazine_page: h.page }, true); }); });
       d.addEventListener('mouseenter', function () { hl(h.id, true); }); d.addEventListener('mouseleave', function () { hl(h.id, false); });
       return d;
     }
@@ -375,10 +386,10 @@
       paint();
       q.querySelector('[data-q="+"]').onclick = function () { qty = Math.min(10, qty + 1); paint(); };
       q.querySelector('[data-q="-"]').onclick = function () { qty = Math.max(1, qty - 1); paint(); };
-      b.onclick = function () { if (b.classList.contains('br')) return goBranches(h, view + '_quickview'); if (b.classList.contains('view')) { goto(h.url); return; } addToCart(h, b, view + '_quickview', qty); setTimeout(paint, 2600); };
+      b.onclick = function () { if (b.classList.contains('br')) return goBranches(h, view + '_quickview'); if (b.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: view + '_quickview', item_name: h.title, magazine_page: h.page }, true); goto(h.url); return; } addToCart(h, b, view + '_quickview', qty); setTimeout(paint, 2600); };
       body.querySelector('.qx').onclick = function () { closeAll(); };
       var qh = body.querySelector('.qh'); qh.onclick = function () { var on = toggleList(h, view + '_quickview'); qh.classList.toggle('on', on); qh.setAttribute('aria-pressed', on); qh.querySelector('span').textContent = on ? 'محفوظ' : 'احفظ'; };
-      body.querySelector('.qlink').addEventListener('click', function () { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: 'quickview_details', item_name: h.title, magazine_page: h.page, magazine_view: view }); });
+      body.querySelector('.qlink').addEventListener('click', function () { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: 'quickview_details', item_name: h.title, magazine_page: h.page, magazine_view: view }, true); });
       live(h).then(function (p) {
         if (!sheet.classList.contains('open')) return;
         cur = priceOf(h, p); cur.final = true; body.querySelector('.pz').innerHTML = priceHTML(cur); paint();
@@ -476,11 +487,14 @@
         var SYN = { 'سيرم': ['سيروم', 'سيرم'], 'سيروم': ['سيروم', 'سيرم'], 'كريمات': ['كريم'], 'شامبوهات': ['شامبو'], 'عسل': ['عسل'], 'زيوت': ['زيت'], 'فيتامينات': ['فيتامين'], 'تفتيح': ['تفتيح', 'تبييض', 'وايت'], 'شعر': ['شعر', 'شامبو', 'وسمه', 'جذور', 'تساقط'] };
         drw.querySelector('input').setAttribute('aria-label', 'ابحث في منتجات المجلة');
         var none = el('div', 'hkm-empty'); none.style.display = 'none'; bd.appendChild(none);
+        var sT = null, sSeen = {};   // «magazine_search»: once per distinct term, 800 ms after the last keystroke, 2+ characters
         drw.querySelector('input').addEventListener('input', function () {
           var STOP = { 'ماركه': 1, 'ماركة': 1, 'منتج': 1, 'منتجات': 1, 'عرض': 1, 'عروض': 1, 'من': 1 }; var q = nrm(this.value.trim()), words = q.split(' ').filter(function (w) { return w && !STOP[w]; }), hits = 0;
           [].forEach.call(drw.querySelectorAll('.hkm-it'), function (it) { var hh = HBY[it.getAttribute('data-h')]; var t = nrm(it.textContent + ' ' + ((hh && SEC[hh.page]) || '')); var ok = !words.length || words.every(function (w) { return (SYN[w] || [w]).some(function (x) { return t.indexOf(x) > -1; }); }); it.style.display = ok ? '' : 'none'; if (ok) hits++; });
           none.style.display = words.length && !hits ? '' : 'none'; drw.querySelector('.hd b').textContent = words.length ? 'نتائج البحث (' + hits + ')' : 'كل منتجات المجلة (' + allProducts.length + ')'; none.innerHTML = '<b>ما لقينا «' + esc(this.value.trim()) + '»</b><span>جرّب اسم الماركة أو كلمة أقصر</span>';
           [].forEach.call(drw.querySelectorAll('section'), function (s) { s.style.display = [].some.call(s.querySelectorAll('.hkm-it'), function (i) { return i.style.display !== 'none'; }) ? '' : 'none'; });
+          clearTimeout(sT); var term = this.value.trim().replace(/\s+/g, ' '), nHits = hits;
+          if (term.length >= 2) sT = setTimeout(function () { var key = term.toLowerCase(); if (sSeen[key]) return; sSeen[key] = 1; track('magazine_search', { search_term: term, results_count: nHits }); }, 800);
         });
       }
       drw.classList.add('open'); fnav.classList.remove('show'); opened(); track('magazine_all_products', {});
@@ -517,6 +531,25 @@
     [sheet, drw, lb].forEach(function (o) { o.querySelector('.hkm-bg').addEventListener('click', function () { closeAll(); }); });
     drw.querySelector('.hkm-x').onclick = function () { closeAll(); }; lb.querySelector('[data-z="x"]').onclick = function () { closeAll(); };
 
+    /* ---------- price stamps: live price laid over each printed roundel (print is ~9 px on a phone) ---------- */
+    var PWO = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { e.target.style.setProperty('--pw', e.target.clientWidth + 'px'); }); }) : null;
+    function paintStamp(b, h, pr) {
+      if (pr.now == null || isNaN(pr.now)) return;
+      var off = pr.old && pr.old > pr.now ? Math.round((1 - pr.now / pr.old) * 100) : 0;
+      b.style.setProperty('--k', Math.min(1, 2.1 / (sar(pr.now).length * 0.5 + 0.84)).toFixed(3));   // long prices (1,499) shrink so they stay inside the circle
+      b.innerHTML = (off ? '<del aria-hidden="true"><bdi>' + sar(pr.old) + '</bdi></del>' : '') + '<span class="n" aria-hidden="true"><bdi>' + sar(pr.now) + '</bdi><i class="hkm-sar"></i></span>' + (pr.branches ? '<span class="b" aria-hidden="true">بالفروع</span>' : '');
+      b.setAttribute('aria-label', h.title + '، السعر ' + sar(pr.now) + ' ريال' + (off ? ' بدل ' + sar(pr.old) + '، وفّر ' + off + '%' : '') + (pr.branches ? '، متوفر في الفروع فقط' : ''));
+    }
+    function addStamp(d, h, view) {
+      var c = h.price_circle, b = el('button', 'hkm-stamp'); b.type = 'button'; b.setAttribute('data-stamp', h.id); b.setAttribute('aria-haspopup', 'dialog');
+      b.style.cssText = 'left:' + c[0] + '%;top:' + c[1] + '%;--d:' + (c[2] * 1.015 / 100).toFixed(4) + ';background:' + esc(h.price_bg || C.pink);
+      paintStamp(b, h, priceOf(h, null));
+      b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); openSheet(h, view); });
+      if (!touch) { b.addEventListener('mouseenter', function () { tipShow(h, b); }); b.addEventListener('mouseleave', tipHide); }
+      d.appendChild(b);
+      whenVisible(b, function () { live(h).then(function (p) { if (p) paintStamp(b, h, priceOf(h, p)); }); });   // the store's current price replaces the printed one
+    }
+
     function pageNode(n, view, w) {
       var d = el('div', 'hkm-page'); d.setAttribute('data-page', n);
       var im = el('img'); im.src = sized(srcs[n - 1], w); im.alt = 'صفحة ' + n + ' من مجلة الحكمة'; im.loading = n <= 2 || view === 'zoom' ? 'eager' : 'lazy'; if (n === 1) try { im.fetchPriority = 'high'; } catch (x) {} im.decoding = 'async'; im.draggable = false;
@@ -545,6 +578,8 @@
         }
         d.appendChild(a);
       });
+      (byPage[n] || []).forEach(function (h) { if (h.kind === 'product' && h.price_circle) addStamp(d, h, view); });
+      if (PWO) PWO.observe(d); else d.style.setProperty('--pw', w + 'px');
       return d;
     }
 

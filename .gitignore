@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 # the hotspot spec stays local; data/ is published while the edition is visible
 tools/offers_spec.py
+tools/.cache/

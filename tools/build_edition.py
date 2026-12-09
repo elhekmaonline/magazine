@@ -62,12 +62,15 @@ for k, (box, tgt) in enumerate(GOALS, 1):
     hs.append(dict(id=f'p5-g{k}', page=5, box=list(box), kind='goto', target=tgt, title=f'الهدف {k}'))
 for k, e in enumerate(EDITION.pop('extra'), 1):
     hs.append(dict(id=f'p{e["page"]}-x{k}', page=e['page'], box=e['box'], kind=e['kind'], title=e['title']))
-DOT = {'p4-14': 'bl', 'p8-29': 'tr', 'p2-08': 'bl'}
+DOT = {'p4-14': 'bl', 'p8-29': 'tr', 'p2-08': 'bl', 'p2-07': 'bl', 'p2-09': 'bl', 'p6-20': 'tr', 'p6-22': 'tr', 'p2-05': 'bl'}   # corner of the + marker: bl/tr/br keep it off printed text and off the price stamps
 BOX = {'p4-16': [4, 80, 31, 94], 'p2-05': [14, 68, 25, 88]}   # boxes adjusted after review (8 Dec)   # marker corner where top-left hides printed text
+PB = json.load(open(f'{HERE}/price_boxes.json', encoding='utf-8')) if os.path.exists(f'{HERE}/price_boxes.json') else {}   # tools/detect_price_boxes.py
 for h in hs:
     if h['id'] in DOT: h['dot'] = DOT[h['id']]
     if h['id'] in BOX: h['box'] = BOX[h['id']]
+    if h['kind'] == 'product' and h['id'] in PB:     # printed price roundel(s): the viewer paints a live price stamp over them
+        h['price_box'] = PB[h['id']]['box']; h['price_circle'] = PB[h['id']]['circle']; h['price_bg'] = PB[h['id']]['bg']
 EDITION['hotspots'] = hs
 os.makedirs(f'{ROOT}/data', exist_ok=True)
 json.dump(EDITION, open(f'{ROOT}/data/current.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('hotspots', len(hs), 'products', sum(h['kind'] == 'product' for h in hs), 'with image', sum(bool(h.get('img')) for h in hs))
+print('hotspots', len(hs), 'products', sum(h['kind'] == 'product' for h in hs), 'with image', sum(bool(h.get('img')) for h in hs), 'with price stamp', sum('price_box' in h for h in hs))
