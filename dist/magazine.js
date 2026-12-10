@@ -1075,7 +1075,7 @@
     var fb = root.querySelector('[data-a="full"]');
     if (!document.documentElement.requestFullscreen) fb.style.display = 'none';
     fb.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); };
-    var hl = !ON_STORE && document.querySelector('header.top a'); if (hl) { hl.href = utm(hl.href, 'header'); hl.addEventListener('click', function () { track('magazine_store_click', { magazine_page: readingPage() }, true); }); }
+    var storeLink = !ON_STORE && document.querySelector('header.top a'); if (storeLink) { storeLink.href = utm(storeLink.href, 'header'); storeLink.addEventListener('click', function () { track('magazine_store_click', { magazine_page: readingPage() }, true); }); }
     var ab = root.querySelector('[data-a="all"]'); if (ab) ab.onclick = openDrawer;
     root.querySelector('[data-a="list"]').onclick = openList; badge();
     track('magazine_open', { magazine_view: wide() ? 'flip' : 'list', magazine_live: isLive, magazine_match: match, entry: (new URLSearchParams(location.search)).get('utm_source') || 'direct' });
