@@ -791,6 +791,7 @@
     function hex3(x) { var m = /^#?([0-9a-f]{6})$/i.exec(String(x || '')); return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4), 16)] : [209, 20, 111]; }
     function stampInk(bgHex) {
       var c = hex3(bgHex), Lb = lumOf(c), dark = c[1] > c[0] && c[1] > c[2] ? [10, 63, 32] : [43, 26, 34], Ld = lumOf(dark);
+      if (c[0] > 200 && c[1] < 130 && c[2] > 100) return { bg: [226, 19, 131], fg: [255, 255, 255], dark: false };   // every printed pink (hot or light) gets the same fuchsia disc with white price
       if (crOf(1, Lb) >= 4.5) return { bg: c, fg: [255, 255, 255], dark: false };
       if (crOf(Ld, Lb) >= 4.5) return { bg: c, fg: dark, dark: true };
       for (var k = 0.97; k > 0.4; k -= 0.02) { var d = [c[0] * k, c[1] * k, c[2] * k].map(Math.round); if (crOf(1, lumOf(d)) >= 4.5) return { bg: d, fg: [255, 255, 255], dark: false }; }
