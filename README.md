@@ -33,3 +33,6 @@ Almarai (SIL Open Font License 1.1) is self-hosted in `assets/fonts/` (Arabic + 
 
 ## Bundle contents
 The quick view lists a bundle's parts (name × quantity) from the Zid group product, copied by the build. A list that contradicts the printed art is excluded in `tools/build_edition.py` (`NO_CONTENTS`); never type contents by hand.
+
+## Search keywords
+Each product hotspot carries `kw` in `data/current.json`: Zid names (Arabic + English) of the offer and its bundle parts, plus every spelling from `BRANDS` and `SYNONYMS` in `tools/build_edition.py`. A new brand in an edition needs one line in `BRANDS`.

@@ -1,7 +1,7 @@
 """Builds data/current.json (the live edition) from the hotspot spec + the local Zid product copy. Read-only on Zid.
 Run: python tools/build_edition.py
 Each new edition: upload the page images to the Zid magazine page, update EDITION below + tools/offers_spec.py, run this, commit, push, purge jsDelivr."""
-import json, os, sys
+import json, os, re, sys
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -71,6 +71,52 @@ def bundle(p):
     return bool(parts), out
 
 
+# Search keywords (R6). BRANDS: every spelling of a brand; one spelling found in an offer's names adds them all.
+BRANDS = [
+    ['أكسس واي', 'اكسس واي', 'axis-y', 'axis y', 'access'], ['أرينسيا', 'arencia', 'aryncia'], ['ميديكيوب', 'medicube'], ['اي سي ام', 'acm', 'depiwhite', 'ديبي وايت'],
+    ['ذا أورديناري', 'أورديناري', 'the ordinary', 'ordinary'], ['سيليماكس', 'celimax', 'cellimax'], ['إمبريوليس', 'embryolisse'],
+    ['كي سيكريت', 'k-secret', 'k secret', 'ki secret', 'seoul 1988'], ['أم سوري فور ماي سكين', "i'm sorry for my skin", 'im sorry for my skin', 'amsory'],
+    ['إيكوال بيري', 'equalberry', 'equal berry'], ['بيوديرما', 'bioderma', 'sebium'], ['بيوتي أوف جوسون', 'beauty of joseon'], ['دازي', 'dazy'],
+    ['فرمونا', 'farmona', 'fermona'], ['بي بي لاب', 'بى بى لاب', 'bb lab', 'bblab'], ['دوف', 'dove'], ['لاروش بوزاي', 'la roche-posay', 'la roche posay'],
+    ['كارسيل', 'karseell', 'karsil'], ['جولدن هورس', 'golden horse'], ['ميلي', 'mielle'], ['فينو', 'fino', 'shiseido'], ['كلر واو', 'color wow', 'colour wow'],
+    ['سفن جرين', 'seven green', '7green'], ['فيفاء', 'fayfa', 'fyfa'], ['هانيويل', 'honeywell', 'honey well'], ['هميرا', 'هيميرا', 'hemera', 'himira'],
+    ['بالسراي', 'balsarayi', 'balsaray'], ['سايد', 'samsidae', 'side'], ['اكس بوند', 'إكس بوند', 'x-bond', 'x bond', 'xbond'], ['كنوز فيتنس', 'knoz', 'kunooz'],
+]
+# SYNONYMS (small, by hand): what people type vs what the names say. Any one found in an offer's names adds the whole group.
+SYNONYMS = [
+    ['غسول', 'منظف', 'cleanser', 'face wash'], ['واقي شمس', 'صن بلوك', 'sunscreen', 'sunblock', 'spf'], ['سيروم', 'سيرم', 'serum', 'ampoule', 'أمبولة'],
+    ['مرطب', 'ترطيب', 'moisturizer'], ['كريم', 'cream'], ['شامبو', 'shampoo'], ['ماسك', 'mask'], ['تونر', 'toner'],
+    ['ريتينول', 'ريتينال', 'retinol', 'retinal'], ['كولاجين', 'collagen'], ['هيالورونيك', 'hyaluronic'], ['فيتامين سي', 'vitamin c'],
+    ['عسل', 'honey'], ['صابون', 'صابونة', 'soap'], ['ميزان', 'scale'], ['دراجة', 'عجلة', 'bike'], ['جهاز سير', 'مشاية', 'treadmill'], ['مجفف', 'استشوار', 'dryer'],
+]
+
+def norm(s):
+    """Same folding as the viewer's search (dist/magazine.js nrm), punctuation as spaces, for whole-word matching."""
+    s = re.sub(r'[\u064B-\u0652\u0640]', '', str(s or '').lower()).translate(str.maketrans('أإآةىؤئ', 'اااهيوي'))
+    return ' ' + ' '.join(re.sub(r'^(وال|بال|فال|كال|لل|ال)', '', w) if len(w) > 3 else w for w in re.split(r'[^\w]+', s) if w) + ' '
+
+
+def keywords(h, products):
+    """Search words the card does not show: Zid names (Arabic + English) of the offer, its kinds and its bundle parts, then brand spellings and synonyms."""
+    names = [h['title']]
+    for p in products:
+        names += [p['name.ar'], p['name.en']]
+        if h['id'] in NO_CONTENTS:
+            continue
+        try:
+            for e in json.loads(p['group_products']) or []:
+                n = (e.get('item') or {}).get('name') or {}
+                names += [n.get('ar'), n.get('en')]
+        except (TypeError, ValueError):
+            pass                       # a single product has no parts
+    names = [n for n in names if isinstance(n, str)]
+    found = [norm(n) for n in names]
+    for group in BRANDS + SYNONYMS:
+        if any(norm(t) in f for t in group for f in found):
+            names += group
+    return ' '.join(dict.fromkeys(w for n in names for w in (x.strip('():,.+*') for x in n.lower().split()) if any(c.isalnum() for c in w)))
+
+
 hs = []
 for i, o in enumerate(OFFERS, 1):
     p = find(o)
@@ -86,6 +132,7 @@ for i, o in enumerate(OFFERS, 1):
     if o.get('alt_sku'):                # one offer, several scents/colours: each one the store sells becomes a choice
         vs = [p] + [m.iloc[0] for k in o['alt_sku'] for m in [z[z.sku.astype(str) == k]] if not m.empty]
         hs[-1]['variants'] = [dict(title=v['name.ar'], url=v.html_url, img=thumb(v), pid=v.id) for v in vs]
+    hs[-1]['kw'] = keywords(hs[-1], vs if o.get('alt_sku') else [p])
 
 GOAL_TITLES = ['شعر صحي وكثيف', 'بشرة صافية ومرتاحة بدون إجهاد', 'أوصل للوزن والقوام اللي يرضين',   # the printed goal lines on page 5 (the p5 chips under the page use them)
                'أضيف لروتيني منتجات صحية طبيعية', 'عناية تكفيني طول اليوم، وعناية تليق فيني', 'أتحرك أكثر، وتصير الرياضة جزء عادي من روتيني']

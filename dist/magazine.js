@@ -178,7 +178,7 @@
     '.hkm-chip2{width:52px!important;overflow:visible!important}.hkm-chip2 em{display:block;font-style:normal;font-size:10px;line-height:1.3;color:' + C.ink + ';text-align:center;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hkm-chip2 img{border-radius:6px}',
     '.hkm-hs.hkm-k-app .hkm-dot{top:auto;bottom:-14px;left:50%;margin-left:-17px}.hkm-chip2 span{bottom:20px!important}.hkm-chips{padding-bottom:14px!important}.hkm-lstd .hkm-it{padding-left:9px!important}',
     '@media (max-width:899px){body.hkm-onstore .hkm-fnav{bottom:calc(76px + var(--hkm-bb,0px) + env(safe-area-inset-bottom))}body.hkm-onstore .hkm-toast:not(.top){bottom:calc(140px + var(--hkm-bb,0px) + env(safe-area-inset-bottom))}}',
-    '.hkm-pg .hkm-items{-webkit-mask-image:linear-gradient(to left,#000 85%,transparent);mask-image:linear-gradient(to left,#000 85%,transparent)}.hkm-it .nm{min-height:44px;display:-webkit-box}',
+    '.hkm-pg .hkm-items{-webkit-mask-image:linear-gradient(to left,#000 94%,transparent);mask-image:linear-gradient(to left,#000 94%,transparent)}.hkm-it .nm{min-height:44px;display:-webkit-box}',
     '.hkm-it .nm{line-height:22px!important;min-height:44px}.hkm-drw .hkm-it .nm{min-height:0}',
     '.hkm-lb .hkm-bg{background:rgba(12,14,13,.94)!important}.hkm-lb .hd button[data-z="x"]{background:#fff!important;color:' + C.ink + '!important}',
     '.hkm-dot{width:28px!important;height:28px!important;box-shadow:0 0 0 1.5px ' + C.green + ',0 2px 6px rgba(0,0,0,.22)!important}.hkm-dot svg{width:18px!important;height:18px!important}@media (max-width:420px){.hkm-dot{width:26px!important;height:26px!important}.hkm-dot svg{width:16px!important;height:16px!important}}',
@@ -250,9 +250,9 @@
     '.hkm-side .hkm-it img,.hkm-pg .hkm-it img{width:var(--im)!important;height:var(--im);border-radius:12px;background:#fff;mix-blend-mode:multiply}',
     '.hkm-side .hkm-it .hkm-sv,.hkm-pg .hkm-it .hkm-sv{position:absolute;top:18px;right:calc(12px + var(--im) - 38px);width:32px;height:32px;border:0;background:rgba(255,255,255,.94);box-shadow:var(--hk-shadow-1);color:var(--hk-muted);z-index:1}.hkm-side .hkm-it .hkm-sv:after,.hkm-pg .hkm-it .hkm-sv:after{content:"";position:absolute;inset:-6px;border-radius:50%}.hkm-side .hkm-it .hkm-sv svg,.hkm-pg .hkm-it .hkm-sv svg{width:17px;height:17px}',
     '.hkm-sv.on,.hkm-side .hkm-it .hkm-sv.on,.hkm-pg .hkm-it .hkm-sv.on{color:var(--hk-accent);background:var(--hk-accent-tint)}.hkm-empty svg{color:var(--hk-accent)}',
-    '@media (max-width:480px){.hkm-pg .hkm-it{flex:0 0 72%;flex-wrap:nowrap;grid-template-areas:"im nm" "im pz" "ac ac"}.hkm-pg .hkm-it .hkm-add{justify-self:stretch;width:100%!important;margin-top:0}}',
+    '@media (max-width:480px){.hkm-pg .hkm-it{flex:0 0 calc(75% - 12px);flex-wrap:nowrap;grid-template-areas:"im nm" "im pz" "ac ac"}.hkm-pg .hkm-it .hkm-add{justify-self:stretch;width:100%!important;margin-top:0}}',
     '@media (min-width:481px) and (max-width:899px){.hkm-pg .hkm-it{flex:0 0 min(72%,340px)}}',
-    '@media (max-width:360px){.hkm-pg .hkm-it{--im:72px;flex:0 0 84%;grid-template-areas:"im nm" "pz pz" "ac ac"}}',
+    '@media (max-width:360px){.hkm-pg .hkm-it{--im:84px;grid-template-columns:minmax(0,1fr);grid-template-areas:"im" "nm" "pz" "ac"}.hkm-pg .hkm-it>a.im{justify-self:center}.hkm-pg .hkm-it .hkm-sv{right:14px}}',
     '.hkm-it:hover,.hkm-it.hl{box-shadow:0 8px 20px rgba(15,120,63,.12)!important}',
     // quick view (item 7)
     '.hkm-sheet .qd .pz{margin:0 0 8px}.hkm-sheet .qd h4{margin:0 0 10px;font-size:17px;line-height:1.45;font-weight:700;text-wrap:balance}@media (min-width:900px){.hkm-sheet .qd h4{font-size:19px}.hkm-sheet .qd .pz{padding-left:44px}}',
@@ -307,7 +307,11 @@
     '.hkm-sheet .qfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-top:8px}.hkm-sheet .qfoot .qlink{margin:0;display:inline-flex;align-items:center;min-height:44px}.hkm-qsh{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;margin-inline-start:auto;border-radius:999px;border:1px solid ' + C.line + ';background:#fff;color:' + C.ink + ';font-size:13px;font-weight:700;cursor:pointer}.hkm-sheet .qfoot .qlink[style*="none"]+.hkm-qsh{flex:1;justify-content:center}',
     '.hkm-comps{margin-top:12px;border-top:1px solid ' + C.line + ';padding-top:12px}.hkm-comps h5{margin:0 0 8px;font-size:13.5px;color:' + C.ink + '}.hkm-comps ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.hkm-comps li{display:flex;align-items:center;gap:10px;min-height:44px;font-size:13px;line-height:1.5}.hkm-comps img{width:44px!important;height:44px;object-fit:contain;flex:none;border-radius:8px;background:#fff;border:1px solid ' + C.line + '}.hkm-comps li span{flex:1;min-width:0}.hkm-comps li b{flex:none;font-size:13px;color:var(--hk-primary)}',
     '.hkm-hs.hkm-flash:before{border-color:var(--hk-primary)!important;background:rgba(15,120,63,.14)!important}.hkm-stamp.hkm-flash,.hkm-sheet .qv.hkm-flash .qi{box-shadow:0 0 0 4px var(--hk-primary),0 0 0 9px rgba(15,120,63,.28)}.hkm-sheet .qv .qi{transition:box-shadow .4s}',
-    '@media (prefers-reduced-motion:no-preference){.hkm-hs.hkm-flash:before,.hkm-page .hkm-stamp.hkm-flash{animation:hkmflash .6s ease-in-out 3 alternate}.hkm-seen .hkm-stamp.hkm-flash{animation:hkmstamp .32s both,hkmflash .6s ease-in-out 3 alternate}}@keyframes hkmflash{50%{box-shadow:0 0 0 8px rgba(15,120,63,.45)}}'
+    '@media (prefers-reduced-motion:no-preference){.hkm-hs.hkm-flash:before,.hkm-page .hkm-stamp.hkm-flash{animation:hkmflash .6s ease-in-out 3 alternate}.hkm-seen .hkm-stamp.hkm-flash{animation:hkmstamp .32s both,hkmflash .6s ease-in-out 3 alternate}}@keyframes hkmflash{50%{box-shadow:0 0 0 8px rgba(15,120,63,.45)}}',
+    // ---- R6: a goal whose page is already open (outline + panel cards), first-visit hint inside the page art ----
+    '.hkm-page.hkm-here:after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;box-shadow:inset 0 0 0 4px var(--hk-primary),inset 0 0 0 7px #fff}.hkm-side .hkm-it.hkm-here{border-color:var(--hk-primary)!important;background:var(--hk-primary-tint);box-shadow:inset 0 0 0 2px var(--hk-primary)!important}',
+    '@media (prefers-reduced-motion:no-preference){.hkm-page.hkm-here:after{animation:hkmhere 1.6s ease-in-out both}}@keyframes hkmhere{0%{opacity:0}12%,35%{opacity:1}50%{opacity:.4}65%,85%{opacity:1}100%{opacity:0}}',
+    '.hkm-hint{position:absolute;left:12px;right:12px;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);z-index:4;background:var(--hk-ink);color:#fff;border-radius:14px;padding:9px 14px;font-size:13.5px;line-height:1.5;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;animation:hkmfade .2s}'
   ].join('');
 
   function load(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
@@ -374,7 +378,7 @@
     var toastT = null;
     var LIVE_RGN = el('div', 'hkm-sr'); LIVE_RGN.setAttribute('role', 'status'); LIVE_RGN.setAttribute('aria-live', 'polite'); document.body.appendChild(LIVE_RGN);
     function toast(html) { var t = document.querySelector('.hkm-toast'); if (t) t.remove(); t = el('div', 'hkm-toast', html); LIVE_RGN.textContent = ''; setTimeout(function () { LIVE_RGN.textContent = [].map.call(t.children, function (c) { return c.textContent.trim(); }).join('، '); }, 60); if (anyOpen()) t.classList.add('top'); document.body.appendChild(t); document.body.classList.add('hkm-toasting'); clearTimeout(toastT); toastT = setTimeout(function () { t.remove(); document.body.classList.remove('hkm-toasting'); }, 4500); return t; }
-    function untoast() { var t = document.querySelector('.hkm-toast'); if (t) t.remove(); document.body.classList.remove('hkm-toasting'); }
+    function untoast() { var t = document.querySelector('.hkm-toast'); if (t) t.remove(); var n = document.querySelector('.hkm-hint'); if (n) n.remove(); document.body.classList.remove('hkm-toasting'); }
     function openCart() { try { if (typeof window.showShoppingCart === 'function') { window.showShoppingCart(); return; } } catch (x) {} location.href = '/cart/view'; }
     function addToCart(h, btn, view, qty) {
       if (!h.pid || !window.zid || !zid.cart || !zid.cart.addProduct) { goto(h.url); return; }
@@ -637,7 +641,7 @@
         function apply() {   // search + filters + sort over the rows already built; returns the number shown
           var raw = input.value.trim(), words = nrm(raw).split(' ').filter(function (w) { return w && !STOP[w]; }), hits = 0, n = { all: 0, available: 0, bundles: 0 };
           rows.forEach(function (r) {
-            var t = nrm(r.el.textContent + ' ' + ((r.h && SEC[r.h.page]) || '')), found = !words.length || words.every(function (w) { return (SYN[w] || [w]).some(function (x) { return t.indexOf(x) > -1; }); });
+            var t = nrm(r.el.textContent + ' ' + ((r.h && SEC[r.h.page]) || '') + ' ' + ((r.h && r.h.kw) || '')), found = !words.length || words.every(function (w) { return (SYN[w] || [w]).some(function (x) { return t.indexOf(x) > -1; }); });
             var av = avail(r.h), bu = !!r.h.bundle, ok = found && (!F.available || av) && (!F.bundles || bu);
             if (found) { n.all++; if (av && (!F.bundles || bu)) n.available++; if (bu && (!F.available || av)) n.bundles++; }
             r.el.style.display = ok ? '' : 'none'; if (ok) hits++;
@@ -811,7 +815,17 @@
       whenVisible(b, function () { live(h).then(function (p) { if (p) paintStamp(b, h, priceOf(h, p)); }); });   // the store's current price replaces the printed one
     }
 
-    function goal(h, n, slot) { closeAll(); go(h.target); track('magazine_goal_click', { magazine_page: n, target_page: h.target, creative_slot: slot }); }   // page 5: a goal line (printed hotspot or chip) jumps to the page of its products
+    function goal(h, n, slot) { closeAll(); var here = !!flip && wide() && spread(flip.getCurrentPageIndex()).indexOf(h.target) > -1; go(h.target); if (here) spot(h.target); track('magazine_goal_click', { magazine_page: n, target_page: h.target, creative_slot: slot }); }   // page 5: a goal line (printed hotspot or chip) jumps to the page of its products
+    var spotT = null;
+    function spot(p) {   // desktop: the goal's page is already open, so nothing would move: outline that page and light up its cards in the side panel
+      var side = desk.querySelector('.hkm-side'), art = bookEl.querySelector('.hkm-page[data-page="' + p + '"]');
+      var cards = [].filter.call(side.querySelectorAll('.hkm-it'), function (c) { var h = HBY[c.getAttribute('data-h')]; return h && h.page === p; });
+      var off = function () { [].forEach.call(desk.querySelectorAll('.hkm-here'), function (e) { e.classList.remove('hkm-here'); }); };
+      clearTimeout(spotT); off(); void bookEl.offsetWidth;   // a second click restarts the animation
+      [art].concat(cards).forEach(function (e) { if (e) e.classList.add('hkm-here'); });
+      side.scrollTop = 0; side.querySelector('.hkm-items').scrollLeft = 0;
+      spotT = setTimeout(off, 1600);
+    }
     function pageNode(n, view, w) {
       var d = el('div', 'hkm-page'); d.setAttribute('data-page', n);
       var im = el('img'); im.src = sized(srcs[n - 1], w); im.alt = 'صفحة ' + n + ' من مجلة الحكمة';
@@ -943,7 +957,24 @@
       root.style.setProperty('--hkm-top', Math.round(top) + 'px'); return Math.round(top);
     }
 
-    var seen = {}, OFFERLINK = false;   // OFFERLINK: a «#o=» link is being shown, no first-visit hint over its highlight
+    var seen = {}, OFFERLINK = false, HINTING = false;   // OFFERLINK: a «#o=» link is being shown, no first-visit hint over its highlight
+    // R6: the first-visit hint sits INSIDE the page art (the art holds no HTML buttons, so it can never cover a «تسوّق» one), on the part on screen and clear of the price stamps
+    function hint(p) {
+      var art = list.querySelector('.hkm-page[data-page="' + p + '"]'); if (!art || anyOpen() || wide()) return;
+      var text = window.innerWidth <= 360 ? 'اضغط على السعر لتفاصيل المنتج' : 'اضغط على سعر أي منتج لتشوف تفاصيله وتحفظه';
+      var n = el('div', 'hkm-hint', text); art.appendChild(n);
+      var r = art.getBoundingClientRect(), nr = n.getBoundingClientRect(), hh = nr.height;
+      var from = Math.max(8, stickyTop() + barH() + 8 - r.top), to = Math.min(r.height, window.innerHeight - 80 - r.top) - 8;   // 80: the floating page bar
+      if (to - from < hh) { n.remove(); return; }   // too little of the page in view: try again at the next page that comes in
+      var stamps = [].map.call(art.querySelectorAll('.hkm-stamp'), function (x) { return x.getBoundingClientRect(); }), y;
+      for (y = to - hh; y >= from; y -= 6) if (!stamps.some(function (q) { return q.top - r.top < y + hh + 4 && q.bottom - r.top > y - 4 && q.left < nr.right && q.right > nr.left; })) break;
+      n.style.top = Math.round(y < from ? to - hh : y) + 'px';
+      try { localStorage.setItem('hkm_hint', '1'); } catch (x) {}
+      LIVE_RGN.textContent = text;
+      var gone = function () { n.remove(); window.removeEventListener('scroll', gone); window.removeEventListener('touchstart', gone); };
+      setTimeout(gone, 3500);
+      setTimeout(function () { window.addEventListener('scroll', gone, { passive: true, once: true }); window.addEventListener('touchstart', gone, { passive: true, once: true }); }, 700);
+    }
     function pulse(node) {   // R4: once, the 3 stamps (or, on a page without prices, dots) nearest the middle of the screen, staggered
       if (RM) return;
       var c = [].slice.call(node.querySelectorAll('.hkm-stamp')); if (!c.length) c = [].slice.call(node.querySelectorAll('.hkm-hs:not(.has-stamp) .hkm-dot'));
@@ -952,7 +983,7 @@
     }
     function seenPage(p, v) {
       [].forEach.call(root.querySelectorAll('.hkm-page[data-page="' + p + '"]'), function (x) { x.classList.add('hkm-seen'); if (!seen[p]) { x.classList.add('hkm-pulse'); if (x.offsetParent) pulse(x); } });   // one ring pulse on a few stamps the first time a page is seen
-      try { if (!wide() && !OFFERLINK && !localStorage.getItem('hkm_hint') && (byPage[p] || []).some(function (h) { return h.kind === 'product'; })) { localStorage.setItem('hkm_hint', '1'); setTimeout(function () { if (anyOpen()) return; var t = toast('<span>' + (window.innerWidth <= 360 ? 'اضغط على السعر لتفاصيل المنتج' : 'اضغط على سعر أي منتج لتشوف تفاصيله وتحفظه') + '</span>'), gone = function () { if (t.parentNode) t.remove(); document.body.classList.remove('hkm-toasting'); window.removeEventListener('scroll', gone); window.removeEventListener('touchstart', gone); }; setTimeout(gone, 3500); setTimeout(function () { window.addEventListener('scroll', gone, { passive: true, once: true }); window.addEventListener('touchstart', gone, { passive: true, once: true }); }, 700); }, 900); } } catch (x) {}   // first-visit hint: gone after 3.5 s or at the first scroll / tap
+      try { if (!HINTING && !wide() && !OFFERLINK && !localStorage.getItem('hkm_hint') && (byPage[p] || []).some(function (h) { return h.kind === 'product'; })) { HINTING = true; setTimeout(function () { HINTING = false; hint(p); }, 900); } } catch (x) {}   // first-visit hint: gone after 3.5 s or at the first scroll / tap
       if (seen[p]) return; seen[p] = 1; track('magazine_page_view', { magazine_page: p, magazine_view: v });
     }
     var io = null;
