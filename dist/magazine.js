@@ -21,13 +21,23 @@
   var QS = new URLSearchParams(location.search);
   var ENTRY = { source: QS.get('utm_source') || (document.referrer ? 'referral' : 'direct'), medium: QS.get('utm_medium') || (QS.get('utm_source') ? '' : 'none'), campaign: QS.get('utm_campaign') || 'magazine' };
   function send(ev, o, beacon) {
+    if (o.ecommerce) dl.push({ ecommerce: null });   // GTM (store): clear the previous ecommerce object, the GA4 tag reads ecommerce.items
     dl.push(o);
-    if (!ON_STORE && typeof window.gtag === 'function') { var g = {}; for (var k in o) if (k !== 'event') g[k] = o[k]; if (beacon) g.transport_type = 'beacon'; window.gtag('event', ev, g); }
+    if (!ON_STORE && typeof window.gtag === 'function') { var g = {}; for (var k in o) if (k !== 'event' && k !== 'ecommerce') g[k] = o[k]; if (beacon) g.transport_type = 'beacon'; window.gtag('event', ev, g); }   // gtag (standalone) takes items / currency / value at the top level
+  }
+  // R4: product identity on the click / preview events: item_id = Zid product id (the chosen kind's own id), price = the price shown now, items[] in GA4 shape
+  function ident(h) {
+    if (!h) return {};
+    var pr = (h.__pr || { now: h.price }).now, it = { item_id: h.pid, item_name: h.title, price: pr, item_category: (ED && ED.sections && ED.sections[h.page]) || '' };
+    var o = { item_id: h.pid, item_name: h.title, price: pr, currency: 'SAR', value: pr, items: [it] };
+    if (ON_STORE) o.ecommerce = { currency: 'SAR', value: pr, items: [it] };
+    return o;
   }
   function track(ev, p, beacon) {   // beacon: the page is about to navigate away (standalone: GA4 sends it with sendBeacon so the hit survives)
     try {
       var o = { event: ev, magazine: 'elhekma-magazine', magazine_edition: ED && ED.id, magazine_host: ON_STORE ? 'store' : 'standalone', magazine_entry_source: ENTRY.source, magazine_entry_medium: ENTRY.medium };
-      for (var k in p) o[k] = p[k];
+      var hh = p && p._h; for (var k in p) if (k !== '_h') o[k] = p[k];
+      if (hh) { var id = ident(hh); for (var q in id) if (o[q] == null) o[q] = id[q]; }
       send(ev, o, beacon);
       if (ev === 'select_promotion') { var c = {}; for (var j in o) c[j] = o[j]; c.event = 'magazine_product_click'; send('magazine_product_click', c, beacon); }
     } catch (x) {}
@@ -68,6 +78,7 @@
 
   I.cart = lu(LU.cartplus, 18); I.bag = lu(LU.ext, 17); I.list = lu(LU.grid, 18); I.share = lu(LU.share, 18); I.x = lu(LU.x, 20, 2); I.check = lu(LU.check, 18, 2.4); I.search = lu(LU.search, 17); I.heart = lu(LU.heart, 18);
   // new Saudi riyal sign, drawn here as a plain stroke path (own drawing), used as a mask so it takes the text colour
+  var SRCW = [600, 750, 900, 1200, 1600];   // page image widths offered to the browser
   var SAR_URI = 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M15.5 2.5v14.2c0 1.7-1.1 2.8-2.8 2.8H7'/><path d='M3.5 11.6l16.5-3.9M3.5 16.4l16.5-3.9'/></svg>") + '")';
   var CSS = [
     '.hkm-on .blog-title{display:none!important}.hkm-on .blog-text{margin-top:8px!important}',
@@ -273,6 +284,22 @@
     '.hkm-list{padding:4px 8px 1px;margin-top:0}.hkm-chips{padding:2px 2px 6px!important;gap:4px}.hkm-chip2{flex:1 1 0!important;width:auto!important;min-width:34px;max-width:46px}.hkm-chip2 em{display:none!important}.hkm-chip2 span{bottom:2px!important;font-size:9.5px;line-height:13px;padding:0 4px}',
     '}',
     '@media (max-width:359px){.hkm-acts .hkm-lst span{display:none}.hkm-acts .hkm-lst{width:44px;padding:0}.hkm-acts .hkm-ic{padding:0 10px}}',
+    // ---- R4 ----
+    '.hkm-stamp del{font-size:max(11px,.56em);opacity:1}.hkm-stamp.dk{text-shadow:none}.hkm-stamp:before{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid rgba(15,120,63,.55);opacity:0;pointer-events:none}.hkm-pulse .hkm-stamp.pls:before{animation:hkmpls 1.2s var(--dl,.5s) 1 ease-out}',
+    '@keyframes hkmpls{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.5);opacity:0}}',
+    '.hkm .hkm-hs.has-stamp .hkm-dot{display:none}.hkm-dot:after{box-shadow:0 0 0 1.5px rgba(15,120,63,.5)}.hkm-pulse .hkm-dot:after{animation:none}.hkm-pulse .hkm-dot.pls:after{animation:hkmpls 1.2s var(--dl,.5s) 1 ease-out}',
+    '@media (max-width:420px){.hkm .hkm-hs.hkm-k-app .hkm-dot,.hkm .hkm-hs.hkm-k-goto .hkm-dot{width:22px!important;height:22px!important}.hkm .hkm-hs.hkm-k-app .hkm-dot{margin-left:-11px}.hkm .hkm-hs.hkm-k-app .hkm-dot svg,.hkm .hkm-hs.hkm-k-goto .hkm-dot svg{width:13px!important;height:13px!important}}',
+    '.hkm-sheet .vat .cx,.hkm-acts .hkm-pgi{gap:.3em}',
+    '.hkm-pg .hkm-it .nm{-webkit-line-clamp:3;min-height:66px;font-size:14px;line-height:22px!important}',
+    '.hkm-goals{padding:12px 12px 14px;border-top:1px solid var(--hk-line)}.hkm-goals h3{margin:0 0 10px;font-size:16px;font-weight:800;color:var(--hk-ink)}.hkm-goals .gl{display:flex;flex-direction:column;gap:8px}',
+    '.hkm-goals .gc{display:flex;align-items:center;gap:10px;min-height:48px;width:100%;padding:6px 12px;border:1px solid var(--hk-line);border-radius:var(--hk-r-m);background:#fff;font:inherit;color:var(--hk-ink);text-align:right;cursor:pointer;-webkit-tap-highlight-color:transparent}.hkm-goals .gc:active{background:var(--hk-primary-tint)}.hkm-goals .gc:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(15,120,63,.35)}',
+    '.hkm-goals .gc b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--hk-primary-tint);color:var(--hk-primary);display:inline-flex;align-items:center;justify-content:center;font-size:13px}.hkm-goals .gc span{flex:1;min-width:0;font-size:14px;line-height:1.4;font-weight:700}.hkm-goals .gc em{flex:none;font-style:normal;font-size:12px;font-weight:700;color:var(--hk-primary);white-space:nowrap}',
+    '@media (min-width:900px){.hkm-bar{flex-wrap:nowrap;margin:0 0 8px}.hkm-ttl{flex-direction:row;align-items:center;flex-wrap:wrap;gap:2px 12px}.hkm-ttl b{font-size:19px}',
+    '.hkm-stage{padding:10px 54px}.hkm-arrow{width:44px;height:44px}.hkm-arrow.next{left:6px}.hkm-arrow.prev{right:6px}.hkm-thumbs{margin:12px 0 0;gap:6px;flex-wrap:nowrap}.hkm-th{width:40px}.hkm-dwrap{gap:12px}}',
+    '@media (min-width:1280px){.hkm-dwrap{grid-template-columns:minmax(0,1fr) 288px}.hkm-side{padding:12px;max-height:var(--hkm-sh,calc(100vh - var(--hkm-top,90px) - 30px))}}',
+    '@media (min-width:900px) and (max-height:959px){.hkm-desk .hkm-note{display:none}}',
+    '.hkm-side .hkm-pr{flex-wrap:wrap;row-gap:2px}',
+    '.hkm .hkm-hs.hkm-k-app .hkm-dot{top:-12px!important;bottom:auto!important}',   // above the QR, off the printed order / discount banners at the foot of the page
     '.hkm-sheet.over{z-index:100000}'
   ].join('');
 
@@ -300,20 +327,21 @@
     if (p && p.price != null) {
       var now = p.sale_price != null ? +p.sale_price : +p.price, old = p.sale_price != null ? +p.price : null;
       var stock = !!(p.is_infinite || p.in_stock !== false && (p.quantity == null || p.quantity > 0));
-      h.__pr = { now: now, old: old, live: true, stock: stock && !branches, branches: branches || !stock }; return h.__pr;
+      h.__pr = { now: now, old: old, live: true, stock: stock && !branches, branches: branches || !stock, oos: !stock && !branches }; return h.__pr;
     }
     if (h.__pr) return h.__pr;
     return { now: h.price, old: h.old, live: false, stock: !branches, branches: branches };
   }
+  var OOS_TXT = 'غير متوفر أونلاين حالياً · اسأل عنه في الفروع';   // sold out on the store: no promise that a branch has it
   function money(v) { return '<bdi>' + sar(v) + '</bdi><i class="hkm-sar" aria-hidden="true"></i><span class="hkm-sr"> ريال</span>'; }   // digits + riyal symbol (screen readers get the word)
   function NOCART() { return !(window.zid && zid.cart && zid.cart.addProduct); }
   function priceHTML(pr) {
     var off = pr.old && pr.now && pr.old > pr.now ? Math.round((1 - pr.now / pr.old) * 100) : 0;
-    return '<span class="hkm-pr"><span class="hkm-now">' + money(pr.now) + '</span>' + (pr.old ? '<del class="hkm-was"><span class="hkm-sr">بدل </span><bdi>' + sar(pr.old) + '</bdi></del>' : '') + (off ? '<span class="hkm-off"><span class="l">وفّر </span><bdi>' + off + '%</bdi></span>' : '') + '</span>' + (pr.branches ? '<span class="hkm-br">' + STORE + ' متوفر في الفروع فقط</span>' : '');
+    return '<span class="hkm-pr"><span class="hkm-now">' + money(pr.now) + '</span>' + (pr.old ? '<del class="hkm-was"><span class="hkm-sr">بدل </span><bdi>' + sar(pr.old) + '</bdi></del>' : '') + (off ? '<span class="hkm-off"><span class="l">وفّر </span><bdi>' + off + '%</bdi></span>' : '') + '</span>' + (pr.branches ? '<span class="hkm-br">' + STORE + ' ' + (pr.oos ? OOS_TXT : 'متوفر في الفروع فقط') + '</span>' : '');
   }
 
   function mount(box, data, pageImgs) {
-    ED = data; box.style.minHeight = '';
+    ED = data;   // R4: the reserved height stays (the phone list and the desktop stage are both taller than it), so nothing below the magazine moves when it mounts
     try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (x) {}
     if (!ON_STORE) { (data.hotspots || []).forEach(function (h) { if (h.url) h.url = utm(h.url, h.id); (h.variants || []).forEach(function (v) { if (v.url) v.url = utm(v.url, h.id); }); }); if (data.branches_url) data.branches_url = utm(data.branches_url, 'branches'); if (data.app) data.app = utm(data.app, 'app'); }
     var srcs = pageImgs && pageImgs.length ? pageImgs : data.pages;
@@ -360,11 +388,11 @@
       tip.innerHTML = '<div class="tp">' + (h.img ? '<img src="' + esc(h.img) + '" alt="" width="56" height="56">' : '') + '<span><b>' + esc(h.title) + '</b><span class="pz">' + priceHTML(priceOf(h, null)) + '</span></span></div>' +
         '<div class="tb"><button type="button" class="hkm-add">' + I.cart + ' أضف إلى السلة</button><button type="button" class="hkm-sec">التفاصيل</button></div>';
       var tb = tip.querySelector('.hkm-add');
-      function tstate(pr, final) { tb.classList.remove('br', 'view'); if (pr.branches) { tb.classList.add('br'); tb.innerHTML = STORE + ' متوفر في الفروع'; } else if (final && !pr.live) { tb.classList.add('view'); tb.innerHTML = I.bag + ' تسوّق الآن'; } }
+      function tstate(pr, final) { tb.classList.remove('br', 'view'); if (pr.branches) { tb.classList.add('br'); tb.innerHTML = STORE + (pr.oos ? ' اسأل في الفروع' : ' متوفر في الفروع'); } else if (final && !pr.live) { tb.classList.add('view'); tb.innerHTML = I.bag + ' تسوّق الآن'; } }
       tstate(priceOf(h, null), NOCART());
       var multi = h.variants && h.variants.length > 1;
       if (multi) { tb.className = 'hkm-add'; tb.innerHTML = 'اختر من <bdi>' + h.variants.length + '</bdi> أنواع'; tb.onclick = function () { openSheet(h, 'tooltip', tip.__a); }; }
-      if (!multi) tb.onclick = function () { if (tb.classList.contains('br')) return goBranches(h, 'tooltip'); if (tb.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: 'tooltip', item_name: h.title, magazine_page: h.page }, true); goto(h.url); return; } addToCart(h, tb, 'tooltip'); };
+      if (!multi) tb.onclick = function () { if (tb.classList.contains('br')) return goBranches(h, 'tooltip'); if (tb.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: 'tooltip', item_name: h.title, magazine_page: h.page, _h: h }, true); goto(h.url); return; } addToCart(h, tb, 'tooltip'); };
       tip.querySelector('.hkm-sec').onclick = function () { openSheet(h, 'tooltip', tip.__a); };
       live(h).then(function (p) { if (tip.__h === h.id) { var pr = priceOf(h, p); tip.querySelector('.pz').innerHTML = priceHTML(pr); if (!multi) tstate(pr, true); } });
       tip.__h = h.id; tip.__a = a; tip.className = 'hkm-tipbox on';
@@ -377,10 +405,10 @@
     function tipHide(now) { clearTimeout(tipT); tipT = setTimeout(function () { tip.className = 'hkm-tipbox'; tip.__h = null; }, now === true ? 0 : 220); }
     tip.addEventListener('mouseenter', function () { clearTimeout(tipT); }); tip.addEventListener('mouseleave', tipHide);
     window.addEventListener('scroll', function () { tipHide(true); }, { passive: true });
-    function goBranches(h, slot) { track('magazine_branches_click', { item_name: h.title, magazine_page: h.page, creative_slot: slot }); goto(data.branches_url || '/pages/stores'); }
+    function goBranches(h, slot) { track('magazine_branches_click', { item_name: h.title, magazine_page: h.page, creative_slot: slot, _h: h }); goto(data.branches_url || '/pages/stores'); }
     function hl(id, on) { [].forEach.call(document.querySelectorAll('[data-h="' + id + '"]'), function (e) { e.classList.toggle('hl', on); }); }
     function item(h, slot) {
-      var QV = slot === 'spread_panel' || /_strip$/.test(slot) || slot === 'drawer' || slot === 'list';   // side panel, phone strip, «كل المنتجات» (+ search) and «قائمتي»: the card body opens the quick view; its CTA is the exit to the store
+      var QV = slot === 'spread_panel' || slot === 'cover_top_offers' || /_strip$/.test(slot) || slot === 'drawer' || slot === 'list';   // side panel, phone strip, «كل المنتجات» (+ search) and «قائمتي»: the card body opens the quick view; its CTA is the exit to the store
       var d = el('div', 'hkm-it' + (QV ? ' hkm-qv' : '')); d.setAttribute('data-h', h.id);
       d.innerHTML = '<a class="im" href="' + esc(h.url) + '" tabindex="-1" aria-hidden="true">' + (h.img ? '<img src="' + esc(h.img) + '" alt="" width="88" height="88" loading="lazy">' : '') + '</a><div class="tx"><a class="nm" href="' + esc(h.url) + '"' + (QV ? ' role="button" aria-haspopup="dialog"' : '') + '>' + esc(h.title) + '</a><div class="pz">' + priceHTML(priceOf(h, null)) + '</div></div>' +
         '<button type="button" class="hkm-sv' + (inList(h.id) ? ' on' : '') + '" aria-pressed="' + inList(h.id) + '" aria-label="' + (inList(h.id) ? 'احذف من قائمتي' : 'احفظ في قائمتي') + '">' + I.heart + '</button><button type="button" class="hkm-add">' + I.cart + ' أضف</button>';
@@ -388,7 +416,7 @@
       sv.onclick = function (ev) { ev.stopPropagation(); var on = toggleList(h, slot); sv.classList.toggle('on', on); sv.setAttribute('aria-pressed', on); sv.setAttribute('aria-label', on ? 'احذف من قائمتي' : 'احفظ في قائمتي'); };
       b.onclick = function () {
         if (b.classList.contains('br')) return goBranches(h, slot);
-        if (b.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: slot, item_name: h.title, magazine_page: h.page }, true); goto(h.url); return; }
+        if (b.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: slot, item_name: h.title, magazine_page: h.page, _h: h }, true); goto(h.url); return; }
         addToCart(h, b, slot);
       };
       function state(pr, final) {   // button: add to cart / branches only / view (product not live yet)
@@ -402,7 +430,7 @@
       [].forEach.call(d.querySelectorAll('a'), function (a) {
         a.addEventListener('click', function (ev) {
           if (QV && !(ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button)) { ev.preventDefault(); return; }   // plain click: the card handler opens the quick view (which tracks magazine_product_preview)
-          track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: slot, item_name: h.title, magazine_page: h.page }, true);
+          track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: slot, item_name: h.title, magazine_page: h.page, _h: h }, true);
         });
       });
       if (QV) {
@@ -429,7 +457,7 @@
       while (z < w.length - a - 1 && all.every(function (x) { return x[x.length - 1 - z] === w[w.length - 1 - z]; })) z++;
       return w.slice(a, w.length - z).join(' ') || t;
     }
-    function openSheet(h, view, opener) {
+    function openSheet(h, view, opener, quiet) {   // quiet: choosing another kind inside the open quick view is a variant_select, not a new preview
       tipHide(true);
       var wasOpen = sheet.classList.contains('open'), over = wasOpen ? !!sheet.__over : (drw.classList.contains('open') || lst.classList.contains('open'));   // opened from «كل المنتجات» / «قائمتي»: it sits on top of the list, closing returns to the list
       sheet.__h = h.id; sheet.querySelector('.box').setAttribute('aria-label', h.title);
@@ -448,7 +476,7 @@
         base.variants.forEach(function (v, i) {
           var on = (h.__vi || 0) === i, c = el('button', 'vc' + (on ? ' on' : ''), (v.img ? '<img src="' + esc(v.img) + '" alt="" width="40" height="40" loading="lazy">' : '') + '<span>' + esc(varName(base, v.title)) + '</span>');
           c.type = 'button'; c.setAttribute('aria-pressed', on);
-          c.onclick = function () { if (on) return; track('magazine_variant_select', { magazine_page: base.page, item_name: v.title }); openSheet(variantOf(base, i), view); };
+          c.onclick = function () { if (on) return; var vh = variantOf(base, i); track('magazine_variant_select', { magazine_page: base.page, item_name: v.title, _h: vh }); openSheet(vh, view, undefined, true); };
           vr.appendChild(c);
           if (!on) live({ pid: v.pid }).then(function (p) { if (p && !priceOf({ price: base.price, old: base.old }, p).stock) c.remove(); });
         });
@@ -457,7 +485,7 @@
       var b = body.querySelector('.hkm-add'), q = body.querySelector('.qty');
       function paint() {
         b.classList.remove('br', 'view'); q.style.display = '';
-        if (cur.branches) { b.classList.add('br'); b.innerHTML = STORE + ' متوفر في الفروع · اعرف أقرب فرع'; q.style.display = 'none'; }
+        if (cur.branches) { b.classList.add('br'); b.innerHTML = STORE + (cur.oos ? ' اسأل عنه في الفروع · اعرف أقرب فرع' : ' متوفر في الفروع · اعرف أقرب فرع'); q.style.display = 'none'; }
         else if (cur.final && !cur.live) { b.classList.add('view'); b.innerHTML = I.bag + ' تسوّق الآن'; q.style.display = 'none'; var ql = body.querySelector('.qlink'); if (ql) ql.style.display = 'none'; }
         else b.innerHTML = I.cart + ' أضف للسلة · ' + money(cur.now * qty);
         q.querySelector('span').textContent = qty;
@@ -465,10 +493,10 @@
       paint();
       q.querySelector('[data-q="+"]').onclick = function () { qty = Math.min(10, qty + 1); paint(); };
       q.querySelector('[data-q="-"]').onclick = function () { qty = Math.max(1, qty - 1); paint(); };
-      b.onclick = function () { if (b.classList.contains('br')) return goBranches(h, view + '_quickview'); if (b.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: view + '_quickview', item_name: h.title, magazine_page: h.page }, true); goto(h.url); return; } addToCart(h, b, view + '_quickview', qty); setTimeout(paint, 2600); };
+      b.onclick = function () { if (b.classList.contains('br')) return goBranches(h, view + '_quickview'); if (b.classList.contains('view')) { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: view + '_quickview', item_name: h.title, magazine_page: h.page, _h: h }, true); goto(h.url); return; } addToCart(h, b, view + '_quickview', qty); setTimeout(paint, 2600); };
       body.querySelector('.qx').onclick = function () { closeTop(); };
       var qh = body.querySelector('.qh'); qh.onclick = function () { var on = toggleList(h, view + '_quickview'); qh.classList.toggle('on', on); qh.setAttribute('aria-pressed', on); qh.querySelector('span').textContent = on ? 'محفوظ' : 'احفظ'; };
-      body.querySelector('.qlink').addEventListener('click', function () { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: 'quickview_details', item_name: h.title, magazine_page: h.page, magazine_view: view }, true); });
+      body.querySelector('.qlink').addEventListener('click', function () { track('select_promotion', { promotion_name: 'elhekma-magazine', promotion_id: h.id, creative_slot: 'quickview_details', item_name: h.title, magazine_page: h.page, magazine_view: view, _h: h }, true); });
       live(h).then(function (p) {
         if (!sheet.classList.contains('open')) return;
         cur = priceOf(h, p); cur.final = true; body.querySelector('.pz').innerHTML = priceHTML(cur); paint();
@@ -479,7 +507,7 @@
       var sib = (byPage[h.page] || []).filter(function (x) { return x.kind === 'product' && x.id !== h.id; });
       if (sib.length) {
         var sp = el('div', 'hkm-sib', '<h5>من نفس الصفحة</h5><div class="hkm-sibrow"></div>'), row = sp.querySelector('.hkm-sibrow');
-        sib.forEach(function (x) { var t = el('button', 'it', (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy" width="64" height="64">' : '') + '<span>' + esc(x.title) + '</span><b>' + priceHTML(priceOf(x, null)) + '</b>'); t.type = 'button'; t.onclick = function () { track('magazine_product_preview', { magazine_page: x.page, item_name: x.title, magazine_view: 'same_page' }); openSheet(x, 'same_page'); }; row.appendChild(t); });
+        sib.forEach(function (x) { var t = el('button', 'it', (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy" width="64" height="64">' : '') + '<span>' + esc(x.title) + '</span><b>' + priceHTML(priceOf(x, null)) + '</b>'); t.type = 'button'; t.onclick = function () { openSheet(x, 'same_page'); /* openSheet tracks the preview once */ }; row.appendChild(t); });
         var wrapS = el('div', 'hkm-sibwrap'); row.parentNode.insertBefore(wrapS, row); wrapS.appendChild(row);
         var bPrev = el('button', 'hkm-sibnav prev', I.r), bNext = el('button', 'hkm-sibnav next', I.l);
         bPrev.type = bNext.type = 'button'; bPrev.setAttribute('aria-label', 'المنتجات السابقة'); bNext.setAttribute('aria-label', 'المنتجات التالية');
@@ -492,7 +520,7 @@
       }
       body.parentNode.scrollTop = 0;
       sheet.classList.add('open'); sheet.classList.toggle('over', over); sheet.__over = over; fnav.classList.remove('show'); opened(opener, over, wasOpen);
-      track('magazine_product_preview', { magazine_page: h.page, item_name: h.title, magazine_view: view });
+      if (!quiet) track('magazine_product_preview', { magazine_page: h.page, item_name: h.title, magazine_view: view, _h: h });
     }
 
     /* ---------- «قائمتي»: save for later, works without a cart (standalone), share on WhatsApp, add all to cart on the store ---------- */
@@ -507,7 +535,7 @@
       var on = !inList(h.id);
       if (on) LIST.push(h.id); else LIST.splice(LIST.indexOf(h.id), 1);
       saveList(); badge(on); syncHearts(h.id);
-      track(on ? 'magazine_list_add' : 'magazine_list_remove', { item_name: h.title, promotion_id: h.id, magazine_page: h.page, creative_slot: slot });
+      track(on ? 'magazine_list_add' : 'magazine_list_remove', { item_name: h.title, promotion_id: h.id, magazine_page: h.page, creative_slot: slot, _h: h });
       if (on && !lst.classList.contains('open')) { var t = toast('<span style="white-space:nowrap;display:inline-flex;gap:6px;align-items:center">' + I.check + ' حُفظ في قائمتي</span><button type="button">عرض القائمة</button>'); t.querySelector('button').onclick = function () { t.remove(); closeAll(); setTimeout(openList, 60); }; }
       if (lst.classList.contains('open')) paintList();
       return on;
@@ -675,16 +703,30 @@
       });
       as.forEach(function (a, k) { var q = R[k], st = a.style; st.setProperty('--hx-l', Math.max(0, q.l - q.L).toFixed(1) + 'px'); st.setProperty('--hx-r', Math.max(0, q.R - q.r).toFixed(1) + 'px'); st.setProperty('--hx-t', Math.max(0, q.t - q.T).toFixed(1) + 'px'); st.setProperty('--hx-b', Math.max(0, q.B - q.b).toFixed(1) + 'px'); });
     }
+    // WCAG contrast: white ink if it reaches 4.5:1 on the printed fill, else dark ink; if neither does (hot pink), the fill is darkened a touch until white does
+    function lumOf(c) { return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]); }
+    function lin(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+    function crOf(a, b) { return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); }
+    function hex3(x) { var m = /^#?([0-9a-f]{6})$/i.exec(String(x || '')); return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4), 16)] : [209, 20, 111]; }
+    function stampInk(bgHex) {
+      var c = hex3(bgHex), Lb = lumOf(c), dark = c[1] > c[0] && c[1] > c[2] ? [10, 63, 32] : [43, 26, 34], Ld = lumOf(dark);
+      if (crOf(1, Lb) >= 4.5) return { bg: c, fg: [255, 255, 255], dark: false };
+      if (crOf(Ld, Lb) >= 4.5) return { bg: c, fg: dark, dark: true };
+      for (var k = 0.97; k > 0.4; k -= 0.02) { var d = [c[0] * k, c[1] * k, c[2] * k].map(Math.round); if (crOf(1, lumOf(d)) >= 4.5) return { bg: d, fg: [255, 255, 255], dark: false }; }
+      return { bg: c, fg: [255, 255, 255], dark: false };
+    }
+    function rgbs(c) { return 'rgb(' + c.join(',') + ')'; }
     function paintStamp(b, h, pr) {
       if (pr.now == null || isNaN(pr.now)) return;
       var off = pr.old && pr.old > pr.now ? Math.round((1 - pr.now / pr.old) * 100) : 0;
       b.style.setProperty('--k', Math.min(1, 2.1 / (sar(pr.now).length * 0.5 + 0.84)).toFixed(3));   // long prices (1,499) shrink so they stay inside the circle
-      b.innerHTML = (off ? '<del aria-hidden="true"><bdi>' + sar(pr.old) + '</bdi></del>' : '') + '<span class="n" aria-hidden="true"><bdi>' + sar(pr.now) + '</bdi><i class="hkm-sar"></i></span>' + (pr.branches ? '<span class="b" aria-hidden="true">بالفروع</span>' : '');
-      b.setAttribute('aria-label', h.title + '، السعر ' + sar(pr.now) + ' ريال' + (off ? ' بدل ' + sar(pr.old) + '، وفّر ' + off + '%' : '') + (pr.branches ? '، متوفر في الفروع فقط' : ''));
+      b.innerHTML = (off ? '<del aria-hidden="true"><bdi>' + sar(pr.old) + '</bdi></del>' : '') + '<span class="n" aria-hidden="true"><bdi>' + sar(pr.now) + '</bdi><i class="hkm-sar"></i></span>' + (pr.branches ? '<span class="b" aria-hidden="true">' + (pr.oos ? 'نفد أونلاين' : 'بالفروع') + '</span>' : '');
+      b.setAttribute('aria-label', h.title + '، السعر ' + sar(pr.now) + ' ريال' + (off ? ' بدل ' + sar(pr.old) + '، وفّر ' + off + '%' : '') + (pr.branches ? (pr.oos ? '، غير متوفر أونلاين حالياً' : '، متوفر في الفروع فقط') : ''));
     }
     function addStamp(d, h, view) {
       var c = h.price_circle, b = el('button', 'hkm-stamp'); b.type = 'button'; b.setAttribute('data-stamp', h.id); b.setAttribute('aria-haspopup', 'dialog');
-      b.style.cssText = 'left:' + c[0] + '%;top:' + c[1] + '%;--d:' + (c[2] * 1.015 / 100).toFixed(4) + ';background:' + esc(h.price_bg || '#d1146f');
+      var ink = stampInk(h.price_bg || '#d1146f'); if (ink.dark) b.classList.add('dk');
+      b.style.cssText = 'left:' + c[0] + '%;top:' + c[1] + '%;--d:' + (c[2] * 1.015 / 100).toFixed(4) + ';background:' + rgbs(ink.bg) + ';color:' + rgbs(ink.fg);
       paintStamp(b, h, priceOf(h, null));
       b.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); openSheet(h, view, b); });
       if (!touch) { b.addEventListener('mouseenter', function () { tipShow(h, b); }); b.addEventListener('mouseleave', tipHide); }
@@ -692,10 +734,17 @@
       whenVisible(b, function () { live(h).then(function (p) { if (p) paintStamp(b, h, priceOf(h, p)); }); });   // the store's current price replaces the printed one
     }
 
+    function goal(h, n, slot) { closeAll(); go(h.target); track('magazine_goal_click', { magazine_page: n, target_page: h.target, creative_slot: slot }); }   // page 5: a goal line (printed hotspot or chip) jumps to the page of its products
     function pageNode(n, view, w) {
       var d = el('div', 'hkm-page'); d.setAttribute('data-page', n);
-      var im = el('img'); im.src = sized(srcs[n - 1], w); im.alt = 'صفحة ' + n + ' من مجلة الحكمة'; im.loading = n <= 2 || view === 'zoom' ? 'eager' : 'lazy'; if (n === 1) try { im.fetchPriority = 'high'; } catch (x) {} im.decoding = 'async'; im.draggable = false;
-      if (view === 'list' && /media\.zid\.store/.test(media(srcs[n - 1]))) { im.srcset = [900, 1200, 1600].map(function (x) { return sized(srcs[n - 1], x) + ' ' + x + 'w'; }).join(', '); im.sizes = '(max-width: 600px) calc(100vw - 32px), 600px'; }   // sharp on 2x/3x phones
+      var im = el('img'); im.src = sized(srcs[n - 1], w); im.alt = 'صفحة ' + n + ' من مجلة الحكمة';
+      // R4: the hidden twin (the phone list on desktop, never shown) stays lazy; the flip book loads the cover now and its neighbours when show() asks for them
+      im.loading = view === 'zoom' ? 'eager' : view === 'flip' ? (n === 1 ? 'eager' : 'lazy') : (n <= 2 && !wide()) ? 'eager' : 'lazy';
+      if (n === 1 && (view === 'flip' || (view === 'list' && !wide()))) try { im.fetchPriority = 'high'; } catch (x) {} im.decoding = 'async'; im.draggable = false;
+      if (view !== 'zoom' && /media\.zid\.store/.test(media(srcs[n - 1]))) {   // srcset sized to the displayed width (same list as the <link rel=preload> in index.html, so the preloaded cover is the one used)
+        im.srcset = SRCW.map(function (x) { return sized(srcs[n - 1], x) + ' ' + x + 'w'; }).join(', ');
+        im.sizes = view === 'flip' ? (pw || 504) + 'px' : '(max-width: 600px) calc(100vw - 32px), 600px';
+      }
       im.width = w; im.height = Math.round(w * R); d.appendChild(im);
       if (view !== 'zoom') {   // tap/click the page itself (not a product) to zoom; on the flip book a drag turns the page instead
         var sx = 0, sy = 0;
@@ -703,7 +752,7 @@
         im.addEventListener('click', function (e) { if (Math.abs(e.clientX - sx) < 6 && Math.abs(e.clientY - sy) < 6) openZoom(n); });
       }
       (byPage[n] || []).forEach(function (h) {
-        var b = h.box, a = el('a', 'hkm-hs hkm-k-' + h.kind + (h.avail === 'branches' ? ' hkm-k-br' : '') + (h.dot ? ' d-' + h.dot : '')); a.setAttribute('data-h', h.id);
+        var b = h.box, a = el('a', 'hkm-hs hkm-k-' + h.kind + (h.avail === 'branches' ? ' hkm-k-br' : '') + (h.dot ? ' d-' + h.dot : '') + (h.kind === 'product' && h.price_circle ? ' has-stamp' : ''));   /* has-stamp: the price stamp is the tap affordance, no "+" dot */ a.setAttribute('data-h', h.id);
         a.style.cssText = 'left:' + b[0] + '%;top:' + b[1] + '%;width:' + (b[2] - b[0]) + '%;height:' + (b[3] - b[1]) + '%';
         a.setAttribute('aria-label', h.kind === 'goto' ? 'انتقل إلى صفحة ' + h.target : h.title + (h.price ? ' - ' + sar(h.price) + ' ريال' : ''));
         var dotEl = el('span', 'hkm-dot', h.kind === 'goto' ? I.l : h.kind === 'app' ? lu('<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>', 18, 2) : lu(LU.plus, 20, 3));
@@ -716,7 +765,7 @@
           a.addEventListener('mouseenter', function () { hl(h.id, true); }); a.addEventListener('mouseleave', function () { hl(h.id, false); });
         } else if (h.kind === 'goto') {
           a.href = '#p=' + h.target;
-          a.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); closeAll(); go(h.target); track('magazine_goal_click', { magazine_page: n, target_page: h.target }); });
+          a.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); goal(h, n, 'hotspot'); });
         } else if (h.kind === 'app') {
           a.href = data.app; a.addEventListener('click', function (ev) { ev.stopPropagation(); track('magazine_app_click', { magazine_page: n }); });
         }
@@ -730,20 +779,32 @@
     /* -------- mobile / narrow -------- */
     var SEC = data.sections || {}, SECS = data.sections_short || {};
     var list = el('div', 'hkm-list'), chips = el('div', 'hkm-chips');
+    /* R4: the phone list is built only when a narrow screen needs it (on desktop it is never shown: ~0.6 s of main-thread work saved at 4x CPU) */
+    var listBuilt = false;
+    function ensureList() {
+      if (listBuilt) return; listBuilt = true;
     for (var c = 1; c <= N; c++) { (function (p) { var b = el('button', 'hkm-chip2', '<img src="' + esc(sized(srcs[p - 1], 120)) + '" alt="" loading="lazy"><span>' + p + '</span>' + (SECS[p] ? '<em>' + esc(SECS[p]) + '</em>' : '')); b.type = 'button'; b.setAttribute('aria-label', 'صفحة ' + p + (SEC[p] ? ' – ' + SEC[p] : '')); b.onclick = function () { go(p); }; chips.appendChild(b); })(c); }
-    list.appendChild(chips);
-    for (var n = 1; n <= N; n++) {
-      var pg = el('article', 'hkm-pg'); pg.id = 'hkm-p' + n; pg.appendChild(pageNode(n, 'list', 900));
-      if (n === 1 && N > 1) { var go1 = el('button', 'hkm-start', 'ابدأ التسوّق ' + I.l); go1.type = 'button'; go1.onclick = function () { track('magazine_start_click', {}); go(2); }; pg.appendChild(go1); }
-      var its = (byPage[n] || []).filter(function (h) { return h.kind === 'product'; });
-      if (its.length) {
-        var shop = el('div', 'hkm-shop', '<h3>منتجات الصفحة (' + its.length + ')</h3>'), wrap = el('div', 'hkm-items');
-        its.forEach(function (h) { wrap.appendChild(item(h, 'page_' + h.page + '_strip')); });
-        shop.appendChild(wrap); pg.appendChild(shop);
+      list.appendChild(chips);
+      for (var n = 1; n <= N; n++) {
+        var pg = el('article', 'hkm-pg'); pg.id = 'hkm-p' + n; pg.appendChild(pageNode(n, 'list', 900));
+        if (n === 1 && N > 1) { var go1 = el('button', 'hkm-start', 'ابدأ التسوّق ' + I.l); go1.type = 'button'; go1.onclick = function () { track('magazine_start_click', {}); go(2); }; pg.appendChild(go1); }
+        var its = (byPage[n] || []).filter(function (h) { return h.kind === 'product'; });
+        if (its.length) {
+          var shop = el('div', 'hkm-shop', '<h3>منتجات الصفحة (' + its.length + ')</h3>'), wrap = el('div', 'hkm-items');
+          its.forEach(function (h) { wrap.appendChild(item(h, 'page_' + h.page + '_strip')); });
+          shop.appendChild(wrap); pg.appendChild(shop);
+        }
+        var gl = (byPage[n] || []).filter(function (h) { return h.kind === 'goto'; });
+        if (gl.length) {   // R4: the printed goal lines are 19-24 px tall on a phone; the same six jumps as 44 px+ chips under the page
+          var gw = el('div', 'hkm-goals', '<h3>اختر هدفك وروح لمنتجاته</h3>'), gx = el('div', 'gl');
+          gl.forEach(function (h, i) { var tp = h.target, bt = el('button', 'gc', '<b>' + (i + 1) + '</b><span>' + esc(h.title) + '</span><em>' + (SECS[tp] ? esc(SECS[tp]) + ' · ' : '') + 'ص <bdi>' + tp + '</bdi></em>'); bt.type = 'button'; bt.onclick = function () { goal(h, h.page, 'p5_chip'); }; gx.appendChild(bt); });
+          gw.appendChild(gx); pg.appendChild(gw);
+        }
+        list.appendChild(pg);
       }
-      list.appendChild(pg);
+      list.appendChild(el('p', 'hkm-note', esc(data.note) + ' · اضغط على الصفحة للتكبير' + (ON_STORE ? ' · السعر النهائي في السلة' : ' · السعر المعتمد هو سعر المتجر وقت الطلب')));
+      watchList();
     }
-    list.appendChild(el('p', 'hkm-note', esc(data.note) + ' · اضغط على الصفحة للتكبير' + (ON_STORE ? ' · السعر النهائي في السلة' : ' · السعر المعتمد هو سعر المتجر وقت الطلب')));
     var fnav = el('nav', 'hkm-fnav', '<button type="button" aria-label="الصفحة السابقة">' + I.r + '</button><span aria-live="polite">صفحة 1 من ' + N + '</span><button type="button" aria-label="الصفحة التالية">' + I.l + '</button>'); fnav.setAttribute('aria-label', 'تصفّح الصفحات');
     document.body.appendChild(fnav);
     var curList = 1, userMoved = false, hashT = null, PGI = root.querySelector('.hkm-pgi'), SK = 'hkm_last_' + (data.id || 'ed');
@@ -779,10 +840,11 @@
     /* -------- desktop -------- */
     var desk = el('div', 'hkm-desk');
     desk.innerHTML = '<div class="hkm-dwrap"><div><div class="hkm-stage"><button type="button" class="hkm-arrow prev" aria-label="الصفحة السابقة">' + I.r + '</button><div class="hkm-book"></div><button type="button" class="hkm-arrow next" aria-label="الصفحة التالية">' + I.l + '</button><span class="hkm-pno" aria-live="polite"></span></div><div class="hkm-thumbs"></div></div>' +
-      '<aside class="hkm-side"><h3></h3><p>مرّر الماوس على المنتج لتشوف مكانه · اضغط على الصفحة للتكبير</p><div class="hkm-items"></div></aside></div><p class="hkm-note">' + esc(data.note) + ' · قلّب بالأسهم أو اسحب طرف الصفحة' + (ON_STORE ? ' · السعر النهائي في السلة' : ' · السعر المعتمد هو سعر المتجر وقت الطلب') + '</p>';
+      '<aside class="hkm-side"><h3></h3><p></p><div class="hkm-items"></div></aside></div><p class="hkm-note">' + esc(data.note) + ' · قلّب بالأسهم أو اسحب طرف الصفحة' + (ON_STORE ? ' · السعر النهائي في السلة' : ' · السعر المعتمد هو سعر المتجر وقت الطلب') + '</p>';
     var thumbs = desk.querySelector('.hkm-thumbs');
-    for (var t = 1; t <= N; t++) { (function (p) { var b = el('button', 'hkm-th'); b.type = 'button'; b.setAttribute('aria-label', 'اذهب إلى صفحة ' + p); b.innerHTML = '<img src="' + esc(sized(srcs[p - 1], 160)) + '" alt="" loading="lazy">'; b.onclick = function () { go(p); }; thumbs.appendChild(b); })(t); }
+    for (var t = 1; t <= N; t++) { (function (p) { var b = el('button', 'hkm-th'); b.type = 'button'; b.setAttribute('aria-label', 'اذهب إلى صفحة ' + p); b.innerHTML = '<img src="' + esc(sized(srcs[p - 1], 120)) + '" alt="" width="40" height="55">'; b.onclick = function () { go(p); }; thumbs.appendChild(b); })(t); }
 
+    if (wide()) desk.querySelector('.hkm-stage').style.height = (Math.max(480, Math.min(window.innerHeight - 210, 1000)) + 20) + 'px';   // provisional height before the first layout, so measuring does not paint a short stage; refined right after
     root.appendChild(desk); root.appendChild(list);
     box.innerHTML = ''; box.appendChild(root);
 
@@ -805,35 +867,65 @@
     }
 
     var seen = {};
+    function pulse(node) {   // R4: once, the 3 stamps (or, on a page without prices, dots) nearest the middle of the screen, staggered
+      if (RM) return;
+      var c = [].slice.call(node.querySelectorAll('.hkm-stamp')); if (!c.length) c = [].slice.call(node.querySelectorAll('.hkm-hs:not(.has-stamp) .hkm-dot'));
+      var my = window.innerHeight / 2, mx = window.innerWidth / 2;
+      c.map(function (e) { var r = e.getBoundingClientRect(); return { e: e, d: Math.abs(r.top + r.height / 2 - my) + Math.abs(r.left + r.width / 2 - mx) * .3 }; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3).forEach(function (x, i) { x.e.style.setProperty('--dl', (0.5 + i * 0.12).toFixed(2) + 's'); x.e.classList.add('pls'); });
+    }
     function seenPage(p, v) {
-      [].forEach.call(root.querySelectorAll('.hkm-page[data-page="' + p + '"]'), function (x) { x.classList.add('hkm-seen'); if (!seen[p]) x.classList.add('hkm-pulse'); });   // r2 item 10: one ring pulse the first time a page is seen
-      try { if (!wide() && !localStorage.getItem('hkm_hint') && (byPage[p] || []).some(function (h) { return h.kind === 'product'; })) { localStorage.setItem('hkm_hint', '1'); setTimeout(function () { if (!anyOpen()) toast('<span>اضغط <b style="display:inline-flex;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--hk-primary);align-items:center;justify-content:center;vertical-align:middle">+</b> على أي منتج لتشوف تفاصيله وتحفظه</span>'); }, 900); } } catch (x) {}   // pulse the "+" markers once, the first time a page is seen
+      [].forEach.call(root.querySelectorAll('.hkm-page[data-page="' + p + '"]'), function (x) { x.classList.add('hkm-seen'); if (!seen[p]) { x.classList.add('hkm-pulse'); if (x.offsetParent) pulse(x); } });   // one ring pulse on a few stamps the first time a page is seen
+      try { if (!wide() && !localStorage.getItem('hkm_hint') && (byPage[p] || []).some(function (h) { return h.kind === 'product'; })) { localStorage.setItem('hkm_hint', '1'); setTimeout(function () { if (anyOpen()) return; var t = toast('<span>' + (window.innerWidth <= 360 ? 'اضغط على السعر لتفاصيل المنتج' : 'اضغط على سعر أي منتج لتشوف تفاصيله وتحفظه') + '</span>'), gone = function () { if (t.parentNode) t.remove(); document.body.classList.remove('hkm-toasting'); window.removeEventListener('scroll', gone); window.removeEventListener('touchstart', gone); }; setTimeout(gone, 3500); setTimeout(function () { window.addEventListener('scroll', gone, { passive: true, once: true }); window.addEventListener('touchstart', gone, { passive: true, once: true }); }, 700); }, 900); } } catch (x) {}   // first-visit hint: gone after 3.5 s or at the first scroll / tap
       if (seen[p]) return; seen[p] = 1; track('magazine_page_view', { magazine_page: p, magazine_view: v });
     }
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = +e.target.id.replace('hkm-p', ''); updateCur(); if (!anyOpen() && !wide()) fnav.classList.toggle('show', LISTIN && !STARTVIS && curList >= 2); seenPage(p, 'list'); } }); }, { threshold: 0.45 });
+    var io = null;
+    function watchList() {   // page-view / current-page observers for the phone list (called when the list is built)
+      if (!io) return;
       [].forEach.call(list.querySelectorAll('.hkm-pg'), function (x) { io.observe(x); });
-      new IntersectionObserver(function (es) { LISTIN = es[0].isIntersecting; if (!anyOpen()) fnav.classList.toggle('show', LISTIN && !STARTVIS && curList >= 2 && !wide()); }, { rootMargin: '-140px 0px -45% 0px' }).observe(list);
       var stb = list.querySelector('.hkm-start'); if (stb) new IntersectionObserver(function (es) { STARTVIS = es[0].isIntersecting; if (!anyOpen()) fnav.classList.toggle('show', LISTIN && !STARTVIS && !wide()); }).observe(stb);
     }
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var p = +e.target.id.replace('hkm-p', ''); updateCur(); if (!anyOpen() && !wide()) fnav.classList.toggle('show', LISTIN && !STARTVIS && curList >= 2); seenPage(p, 'list'); } }); }, { threshold: 0.45 });
+      new IntersectionObserver(function (es) { LISTIN = es[0].isIntersecting; if (!anyOpen()) fnav.classList.toggle('show', LISTIN && !STARTVIS && curList >= 2 && !wide()); }, { rootMargin: '-140px 0px -45% 0px' }).observe(list);
+    }
 
-    var flip = null, bookEl = desk.querySelector('.hkm-book'), pw = 0;
+    if (!wide()) ensureList();
+    var flip = null, bookEl = desk.querySelector('.hkm-book'), pw = 0, DIMS = null;
     function wide() { return window.matchMedia('(min-width: 900px)').matches; }
     function spread(idx) { var left = N - idx, ps = [left - 1, left].filter(function (p) { return p >= 1 && p <= N; }); if (idx === N - 1) ps = [1]; if (idx === 0) ps = [N]; return ps; }
+    // R4: the book's size is decided once, at mount, from the room under the header; the stage gets its final height right away, so StPageFlip loading later moves nothing
+    function deskDims() {
+      var stage = desk.querySelector('.hkm-stage'), top = stickyTop(), bar = root.querySelector('.hkm-bar'), thumbsH = 12 + 59;
+      var rt = root.getBoundingClientRect().top + window.pageYOffset, start = Math.min(rt, top + 10);   // on the store the page is scrolled to the magazine (go() does it), so its top sits under the sticky header
+      var avail = stage.clientWidth - 108, h = Math.max(480, Math.min(window.innerHeight - start - (bar.offsetHeight + 8) - thumbsH - 20 - 4, 1000)), w = Math.round(h / R);
+      if (w * 2 > avail) { w = Math.floor(avail / 2); h = Math.round(w * R); }
+      return { w: w, h: h };
+    }
+    function paintSide(ps) {
+      var side = desk.querySelector('.hkm-side'), wrap = side.querySelector('.hkm-items'), pr = [];
+      ps.forEach(function (p) { (byPage[p] || []).forEach(function (h) { if (h.kind === 'product') pr.push(h); }); });
+      var cover = ps.length === 1 && ps[0] === 1 && isLive;
+      if (cover) {   // cover: the four biggest savings in the magazine (by % off), tappable cards
+        var off = function (h) { var q = priceOf(h, null); return q.old && q.now && q.old > q.now ? 1 - q.now / q.old : 0; };
+        var top4 = allProducts.slice().sort(function (a, b) { return off(b) - off(a); }).slice(0, 4);
+        side.querySelector('h3').textContent = 'أكبر الخصومات'; side.querySelector('p').textContent = 'اضغط على أي منتج لتفاصيله · قلّب لتشوف باقي العروض'; side.querySelector('p').style.display = '';
+        wrap.innerHTML = ''; top4.forEach(function (h) { wrap.appendChild(item(h, 'cover_top_offers')); }); return;
+      }
+      side.querySelector('h3').textContent = pr.length ? 'في ' + (ps.length > 1 ? 'هاتين الصفحتين' : 'هذه الصفحة') + ' (' + pr.length + ')' : 'تصفّح الصفحات';
+      side.querySelector('p').textContent = 'مرّر الماوس على المنتج لتشوف مكانه · اضغط على الصفحة للتكبير'; side.querySelector('p').style.display = pr.length ? '' : 'none';
+      wrap.innerHTML = ''; pr.forEach(function (h) { wrap.appendChild(item(h, 'spread_panel')); });
+      if (!pr.length) wrap.innerHTML = '<p style="color:' + C.mute + ';font-size:13px;margin:0">قلّب الصفحات لتظهر منتجاتها هنا، أو افتح «كل المنتجات».</p>';
+    }
     function show(idx) {
       var ps = spread(idx);
       bookEl.style.transform = idx === N - 1 ? 'translateX(' + (pw / 2) + 'px)' : idx === 0 ? 'translateX(' + (-pw / 2) + 'px)' : 'none';
       desk.querySelector('.prev').disabled = idx >= N - 1; desk.querySelector('.next').disabled = idx <= 0;
       desk.querySelector('.hkm-pno').textContent = (ps.length > 1 ? 'صفحة ' + ps[0] + '–' + ps[1] : 'صفحة ' + ps[0]) + ' من ' + N;
       [].forEach.call(thumbs.children, function (b, i) { b.classList.toggle('on', ps.indexOf(i + 1) > -1); });
-      var pr = []; ps.forEach(function (p) { (byPage[p] || []).forEach(function (h) { if (h.kind === 'product') pr.push(h); }); });
-      var side = desk.querySelector('.hkm-side'), wrap = side.querySelector('.hkm-items');
-      side.querySelector('h3').textContent = pr.length ? 'في ' + (ps.length > 1 ? 'هاتين الصفحتين' : 'هذه الصفحة') + ' (' + pr.length + ')' : 'تصفّح الصفحات';
-      side.querySelector('p').style.display = pr.length ? '' : 'none';
-      wrap.innerHTML = ''; pr.forEach(function (h) { wrap.appendChild(item(h, 'spread_panel')); });
-      if (!pr.length) wrap.innerHTML = '<p style="color:' + C.mute + ';font-size:13px;margin:0">قلّب الصفحات لتظهر منتجاتها هنا، أو افتح «كل المنتجات».</p>';
+      paintSide(ps);
       ps.forEach(function (p) { seenPage(p, 'flip'); }); syncHash(ps[0]);
-      [ps[0] - 2, ps[0] - 1, ps[0] + 1, ps[0] + 2, ps[0] + 3].forEach(function (p) {   // preload the neighbouring spreads so a flip never shows a blank page
+      var nx = Math.max.apply(null, ps);   // R4: this spread and the NEXT one only; everything else stays lazy
+      ps.concat([nx + 1, nx + 2]).forEach(function (p) {
         var im = bookEl.querySelector('.hkm-page[data-page="' + p + '"]>img'); if (im && im.loading === 'lazy') im.loading = 'eager';
       });
     }
@@ -845,12 +937,10 @@
     }
     function buildFlip() {
       if (flip || !wide() || !window.St) return;
-      var stage = desk.querySelector('.hkm-stage'), avail = stage.clientWidth - 150, top = stickyTop();
-      var h = Math.max(480, Math.min(window.innerHeight - top - 120, 1000)), w = Math.round(h / R);
-      if (w * 2 > avail) { w = Math.floor(avail / 2); h = Math.round(w * R); }
+      var dm = DIMS || deskDims(), w = dm.w, h = dm.h;
       pw = w;
       for (var i = N; i >= 1; i--) { var pn = pageNode(i, 'flip', 1600); pn.setAttribute('data-density', (i === 1 || i === N) ? 'hard' : 'soft'); bookEl.appendChild(pn); }
-      flip = new St.PageFlip(bookEl, { width: w, height: h, size: 'fixed', showCover: true, mobileScrollSupport: false, maxShadowOpacity: 0.3, usePortrait: false, startPage: N - 1, clickEventForward: true, disableFlipByClick: true, flippingTime: RM ? 1 : 700 });
+      flip = new St.PageFlip(bookEl, { width: w, height: h, size: 'fixed', showCover: true, mobileScrollSupport: false, maxShadowOpacity: 0.3, usePortrait: false, startPage: N - 1, clickEventForward: true, disableFlipByClick: true, flippingTime: RM ? 1 : 420 });
       flip.loadFromHTML(bookEl.querySelectorAll('.hkm-page'));
       flip.on('flip', function (e) { show(e.data); });
       show(N - 1);
@@ -864,7 +954,8 @@
       if (e.key === 'ArrowLeft') flip.flipPrev(); if (e.key === 'ArrowRight') flip.flipNext();
     });
     function startFlip() { if (!wide() || flip) return; (window.St ? Promise.resolve() : load(FLIP_JS)).then(buildFlip).catch(function () { desk.style.display = 'none'; list.style.display = 'block'; }); }
-    startFlip(); window.addEventListener('resize', function () { startFlip(); if (lb.classList.contains('open')) lbSize(); });
+    if (wide()) { DIMS = deskDims(); desk.querySelector('.hkm-stage').style.height = (DIMS.h + 20) + 'px'; desk.style.setProperty('--hkm-sh', (DIMS.h + 20 + 71) + 'px'); paintSide([1]); }   // reserve the stage and fill the cover panel before the flip library arrives
+    startFlip(); window.addEventListener('resize', function () { if (!wide()) ensureList(); startFlip(); if (lb.classList.contains('open')) lbSize(); });
     setTimeout(stickyTop, 300); setTimeout(stickyTop, 2000); setTimeout(bottomBar, 400); setTimeout(bottomBar, 2200); window.addEventListener('resize', bottomBar);
 
     root.querySelector('[data-a="share"]').onclick = function () {
@@ -905,11 +996,12 @@
         }
       }
       if (!box || box.getAttribute('data-hkm')) return;
-      box.setAttribute('data-hkm', '1'); var wv = window.innerWidth || 390; box.style.minHeight = Math.round(wv < 900 ? Math.min(wv, 600) * 1.37 + 260 : 860) + 'px';
+      box.setAttribute('data-hkm', '1'); var wv = window.innerWidth || 390; box.style.minHeight = (wv < 900 ? 3000 : 840) + 'px';   // R4: reserve the space the magazine will take (phone: the list is far taller, so the footer is never in view while it mounts)
       var imgs = [].slice.call(box.querySelectorAll('img')).map(function (i) { return i.getAttribute('src'); }).filter(Boolean);
-      fetch(window.HKM_DATA_URL || BASE + 'data/current.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      var durl = window.HKM_DATA_URL || BASE + 'data/current.json', pre = window.__hkmPre; window.__hkmPre = null;   // standalone index.html starts the data request in <head>; fall back to a normal fetch
+      (pre ? pre.then(function (r) { return r || fetch(durl, { cache: 'no-cache' }); }) : fetch(durl, { cache: 'no-cache' })).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (d) { mount(box, d, imgs); })
-        .catch(function (e) { box.removeAttribute('data-hkm'); try { console.warn('[magazine]', e); } catch (x) {} });   // the page keeps its plain images
+        .catch(function (e) { box.removeAttribute('data-hkm'); box.style.minHeight = ''; try { console.warn('[magazine]', e); } catch (x) {} });   // the page keeps its plain images
     } catch (e) { try { console.warn('[magazine]', e); } catch (x) {} }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

@@ -9,7 +9,13 @@
 <meta property="og:description" content="تصفّح المجلة واضغط على أي منتج لتسوّقه">
 <meta property="og:image" content="https://img.zid.store/img/fit=scale-down,width=600/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg">
 <meta name="theme-color" content="#0F783F">
+<script>window.__hkmPre = fetch('data/current.json', { cache: 'no-cache' }).catch(function () { return null; });   /* data request starts now, not after magazine.js */</script>
 <link rel="preconnect" href="https://img.zid.store">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<!-- R4: the cover (LCP) is requested at once, not after the script + data chain. Edition-specific: update with the first page URL; srcset and sizes match dist/magazine.js (SRCW) so the preloaded file is the one the viewer uses -->
+<link rel="preload" as="image" fetchpriority="high" media="(max-width:899px)" href="https://img.zid.store/img/fit=scale-down,width=900/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg" imagesrcset="https://img.zid.store/img/fit=scale-down,width=600/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg 600w, https://img.zid.store/img/fit=scale-down,width=750/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg 750w, https://img.zid.store/img/fit=scale-down,width=900/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg 900w, https://img.zid.store/img/fit=scale-down,width=1200/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg 1200w, https://img.zid.store/img/fit=scale-down,width=1600/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg 1600w" imagesizes="(max-width: 600px) calc(100vw - 32px), 600px">
+<link rel="preload" as="image" fetchpriority="high" media="(min-width:900px)" href="https://img.zid.store/img/fit=scale-down,width=900/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg" imagesrcset="https://img.zid.store/img/fit=scale-down,width=600/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg 600w, https://img.zid.store/img/fit=scale-down,width=750/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg 750w, https://img.zid.store/img/fit=scale-down,width=900/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg 900w, https://img.zid.store/img/fit=scale-down,width=1200/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg 1200w, https://img.zid.store/img/fit=scale-down,width=1600/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/684c2896-4d66-4578-a38e-d02eee3e425a.jpg 1600w" imagesizes="504px">
+<link rel="preload" as="script" media="(min-width:900px)" href="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js">
 <!-- Almarai self-hosted (SIL OFL 1.1, assets/fonts/OFL.txt): Arabic + Latin subsets, 400/700/800 -->
 <link rel="preload" href="assets/fonts/Almarai-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/Almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,10 +31,12 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#fff;font-family:Almarai,Tahoma,Arial,sans-serif;color:#1f2a24}
-  .top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ece3e8;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
-  .top h1{margin:0;color:#0F783F;font-size:17px}.top a{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:999px;background:#0F783F;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700}
-  main{max-width:1440px;margin:0 auto;padding:14px 16px 40px}
+  .top{min-height:44px;position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #ece3e8;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+  .top h1{margin:0;color:#0F783F;font-size:17px;line-height:24px}.top a{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:999px;background:#0F783F;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700}
+  main{max-width:1440px;margin:0 auto;padding:14px 16px 40px;display:flow-root}   /* flow-root: child margins cannot collapse through main, so main never moves when the viewer mounts */
+  @media (min-width:900px){.top{padding:6px 16px}.top a{height:40px}main{padding:6px 12px 40px}}   /* desktop: a slimmer header row gives the spread the room */
   .boot{text-align:center;color:#5c6a63;padding:60px 0}
+  [data-hkm-magazine]{min-height:3000px;display:flow-root}@media (min-width:900px){[data-hkm-magazine]{min-height:840px}}   /* reserve the magazine's space from the first paint: the footer never moves when it mounts */
   @media (max-width:899px){.top{position:static;padding:0 16px;border-bottom:0}main{padding-top:0}}   /* phones: the header scrolls away; the magazine's own compact bar is the only pinned chrome */
   footer{text-align:center;color:#5c6a63;font-size:12px;padding:20px 16px 40px}footer a{color:#0F783F;font-weight:700}
 </style>
@@ -38,6 +46,6 @@
   <main><div data-hkm-magazine><p class="boot">جاري تحميل المجلة…</p></div></main>
   <footer>عطارة الحكمة · <a style="display:inline-block;padding:12px 6px" href="https://elhekmaonline.com/pages/stores">فروعنا</a></footer>
   <script>window.HKM_DATA_URL = 'data/current.json';</script>
-  <script src="dist/magazine.js?v=2026121003"></script>
+  <script src="dist/magazine.js?v=2026121004"></script>
 </body>
 </html>

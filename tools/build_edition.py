@@ -58,8 +58,10 @@ for i, o in enumerate(OFFERS, 1):
         vs = [p] + [m.iloc[0] for k in o['alt_sku'] for m in [z[z.sku.astype(str) == k]] if not m.empty]
         hs[-1]['variants'] = [dict(title=v['name.ar'], url=v.html_url, img=thumb(v), pid=v.id) for v in vs]
 
+GOAL_TITLES = ['شعر صحي وكثيف', 'بشرة صافية ومرتاحة بدون إجهاد', 'أوصل للوزن والقوام اللي يرضين',   # the printed goal lines on page 5 (the p5 chips under the page use them)
+               'أضيف لروتيني منتجات صحية طبيعية', 'عناية تكفيني طول اليوم، وعناية تليق فيني', 'أتحرك أكثر، وتصير الرياضة جزء عادي من روتيني']
 for k, (box, tgt) in enumerate(GOALS, 1):
-    hs.append(dict(id=f'p5-g{k}', page=5, box=list(box), kind='goto', target=tgt, title=f'الهدف {k}'))
+    hs.append(dict(id=f'p5-g{k}', page=5, box=list(box), kind='goto', target=tgt, title=GOAL_TITLES[k - 1]))
 for k, e in enumerate(EDITION.pop('extra'), 1):
     hs.append(dict(id=f'p{e["page"]}-x{k}', page=e['page'], box=e['box'], kind=e['kind'], title=e['title']))
 DOT_MANUAL = {}   # id -> 'bl' | 'br' | 'tl' | 'tr': hand override of the automatic corner below
