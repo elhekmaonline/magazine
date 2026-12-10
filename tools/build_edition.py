@@ -123,7 +123,7 @@ for i, o in enumerate(OFFERS, 1):
     if p is None:
         continue                      # no product on Zid yet: no hotspot (no dead link)
     hs.append(dict(id=f'p{o["page"]}-{i:02d}', page=o['page'], box=list(o['box']), kind='product', title=o['title'],
-                   price=o['printed'][0], old=o['printed'][1], url=p.html_url, img=thumb(p), pid=p.id, **({'avail': o['avail']} if o.get('avail') else {})))
+                   price=o['printed'][0], old=o['printed'][1], url=o.get('link') or p.html_url, img=thumb(p), pid=p.id, **({'avail': o['avail']} if o.get('avail') else {})))
     is_bundle, parts = bundle(p)
     if is_bundle:
         hs[-1]['bundle'] = True
