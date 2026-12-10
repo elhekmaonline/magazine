@@ -47,6 +47,30 @@ def thumb(p):
         return None
 
 
+# Bundle contents come from Zid's own group product (component, quantity, picture), never typed or guessed. Excluded by hand: a list that contradicts the printed art.
+NO_CONTENTS = {'p6-24'}   # print: marjoram + chamomile + parsley/celery; Zid's bundle: chamomile + parsley/celery + chamomile/anise (no marjoram)
+
+
+def bundle(p):
+    """(is a Zid bundle, [{name, qty, img}]). One part without a name or a quantity drops the whole list."""
+    try:
+        parts = json.loads(p['group_products']) or []
+    except Exception:  # noqa: BLE001
+        return False, []
+    out = []
+    for e in parts:
+        item = e.get('item') or {}
+        name, qty = (item.get('name') or {}).get('ar'), e.get('item_quantity')
+        if not name or not isinstance(qty, int) or qty < 1:
+            return True, []
+        try:
+            img = item['images'][0]['image']['thumbnail']
+        except Exception:  # noqa: BLE001
+            img = None
+        out.append(dict(name=' '.join(name.split()), qty=qty, **({'img': img} if img else {})))
+    return bool(parts), out
+
+
 hs = []
 for i, o in enumerate(OFFERS, 1):
     p = find(o)
@@ -54,6 +78,11 @@ for i, o in enumerate(OFFERS, 1):
         continue                      # no product on Zid yet: no hotspot (no dead link)
     hs.append(dict(id=f'p{o["page"]}-{i:02d}', page=o['page'], box=list(o['box']), kind='product', title=o['title'],
                    price=o['printed'][0], old=o['printed'][1], url=p.html_url, img=thumb(p), pid=p.id, **({'avail': o['avail']} if o.get('avail') else {})))
+    is_bundle, parts = bundle(p)
+    if is_bundle:
+        hs[-1]['bundle'] = True
+        if parts and hs[-1]['id'] not in NO_CONTENTS:
+            hs[-1]['comps'] = parts
     if o.get('alt_sku'):                # one offer, several scents/colours: each one the store sells becomes a choice
         vs = [p] + [m.iloc[0] for k in o['alt_sku'] for m in [z[z.sku.astype(str) == k]] if not m.empty]
         hs[-1]['variants'] = [dict(title=v['name.ar'], url=v.html_url, img=thumb(v), pid=v.id) for v in vs]
