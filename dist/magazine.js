@@ -287,7 +287,7 @@
     // ---- R4 ----
     '.hkm-stamp del{font-size:max(11px,.56em);opacity:1}.hkm-stamp.dk{text-shadow:none}.hkm-stamp:before{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid rgba(15,120,63,.55);opacity:0;pointer-events:none}.hkm-pulse .hkm-stamp.pls:before{animation:hkmpls 1.2s var(--dl,.5s) 1 ease-out}',
     '@keyframes hkmpls{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.5);opacity:0}}',
-    '.hkm .hkm-hs.has-stamp .hkm-dot{display:none}.hkm-dot:after{box-shadow:0 0 0 1.5px rgba(15,120,63,.5)}.hkm-pulse .hkm-dot:after{animation:none}.hkm-pulse .hkm-dot.pls:after{animation:hkmpls 1.2s var(--dl,.5s) 1 ease-out}',
+    '.hkm-lb .hkm-hs.has-stamp .hkm-dot,.hkm .hkm-hs.has-stamp .hkm-dot{display:none}.hkm-dot:after{box-shadow:0 0 0 1.5px rgba(15,120,63,.5)}.hkm-pulse .hkm-dot:after{animation:none}.hkm-pulse .hkm-dot.pls:after{animation:hkmpls 1.2s var(--dl,.5s) 1 ease-out}',
     '@media (max-width:420px){.hkm .hkm-hs.hkm-k-app .hkm-dot,.hkm .hkm-hs.hkm-k-goto .hkm-dot{width:22px!important;height:22px!important}.hkm .hkm-hs.hkm-k-app .hkm-dot{margin-left:-11px}.hkm .hkm-hs.hkm-k-app .hkm-dot svg,.hkm .hkm-hs.hkm-k-goto .hkm-dot svg{width:13px!important;height:13px!important}}',
     '.hkm-sheet .vat .cx,.hkm-acts .hkm-pgi{gap:.3em}',
     '.hkm-pg .hkm-it .nm{-webkit-line-clamp:3;min-height:66px;font-size:14px;line-height:22px!important}',
@@ -470,7 +470,7 @@
     }
     function openSheet(h, view, opener, quiet) {   // quiet: choosing another kind inside the open quick view is a variant_select, not a new preview
       tipHide(true);
-      var wasOpen = sheet.classList.contains('open'), over = wasOpen ? !!sheet.__over : (drw.classList.contains('open') || lst.classList.contains('open'));   // opened from «كل المنتجات» / «قائمتي»: it sits on top of the list, closing returns to the list
+      var wasOpen = sheet.classList.contains('open'), over = wasOpen ? !!sheet.__over : (drw.classList.contains('open') || lst.classList.contains('open') || lb.classList.contains('open'));   // opened from «كل المنتجات» / «قائمتي»: it sits on top of the list, closing returns to the list
       sheet.__h = h.id; sheet.querySelector('.box').setAttribute('aria-label', h.title);
       var body = sheet.querySelector('.body'), qty = 1, cur = priceOf(h, null); if (NOCART()) cur.final = true;
       body.innerHTML = '<button type="button" class="hkm-x qx" aria-label="إغلاق">' + I.x + '</button>' +
@@ -693,8 +693,8 @@
     var lbZ = 1;
     function lbSize() { var sc = lb.querySelector('.sc'), base = Math.min(sc.clientWidth, (sc.clientHeight - 10) / R); lb.querySelector('.pg').style.width = Math.round(base * lbZ) + 'px'; }
     function openZoom(n) {
-      lbZ = touch ? 1 : 1.25; var pg = lb.querySelector('.pg'); pg.innerHTML = ''; pg.appendChild(pageNode(n, 'zoom', 1600));
-      lb.querySelector('.t').textContent = 'صفحة ' + n + ' من ' + N; lb.classList.add('open'); fnav.classList.remove('show'); opened(); lbSize();
+      lbZ = touch ? 2 : 1.25; var pg = lb.querySelector('.pg'); pg.innerHTML = ''; pg.appendChild(pageNode(n, 'zoom', 1600));
+      lb.querySelector('.t').textContent = 'صفحة ' + n + ' من ' + N; lb.classList.add('open'); fnav.classList.remove('show'); opened(); lbSize(); var sc = lb.querySelector('.sc'), pw = sc.querySelector('.pg'); if (touch) sc.scrollLeft = (pw.offsetWidth - sc.clientWidth) / 2 * (getComputedStyle(sc).direction === 'rtl' ? -1 : 1);
       track('magazine_zoom', { magazine_page: n });
     }
     lb.querySelector('[data-z="+"]').onclick = function () { lbZ = Math.min(3, lbZ + 0.5); lbSize(); };
@@ -1073,8 +1073,9 @@
       (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast('<span>تم نسخ رابط الصفحة ' + p + '</span>'); }).catch(function () { window.prompt('انسخ الرابط', url); });
     };
     var fb = root.querySelector('[data-a="full"]');
-    if (!root.requestFullscreen) fb.style.display = 'none';
-    fb.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen().catch(function () {}); };
+    if (!document.documentElement.requestFullscreen) fb.style.display = 'none';
+    fb.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); };
+    var hl = !ON_STORE && document.querySelector('header.top a'); if (hl) { hl.href = utm(hl.href, 'header'); hl.addEventListener('click', function () { track('magazine_store_click', { magazine_page: readingPage() }, true); }); }
     var ab = root.querySelector('[data-a="all"]'); if (ab) ab.onclick = openDrawer;
     root.querySelector('[data-a="list"]').onclick = openList; badge();
     track('magazine_open', { magazine_view: wide() ? 'flip' : 'list', magazine_live: isLive, magazine_match: match, entry: (new URLSearchParams(location.search)).get('utm_source') || 'direct' });
