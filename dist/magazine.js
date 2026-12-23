@@ -77,9 +77,9 @@
   };
 
   I.cart = lu(LU.cartplus, 18); I.bag = lu(LU.ext, 17); I.list = lu(LU.grid, 18); I.share = lu(LU.share, 18); I.x = lu(LU.x, 20, 2); I.check = lu(LU.check, 18, 2.4); I.search = lu(LU.search, 17); I.heart = lu(LU.heart, 18);
-  // new Saudi riyal sign, drawn here as a plain stroke path (own drawing), used as a mask so it takes the text colour
+  // official Saudi riyal symbol (same path as the store theme's price icon), used as a mask so it takes the text colour
   var SRCW = [600, 750, 900, 1200, 1600];   // page image widths offered to the browser
-  var SAR_URI = 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='#000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M15.5 2.5v14.2c0 1.7-1.1 2.8-2.8 2.8H7'/><path d='M3.5 11.6l16.5-3.9M3.5 16.4l16.5-3.9'/></svg>") + '")';
+  var SAR_URI = 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1124.14 1256.39'><path d='M699.62,1113.02h0c-20.06,44.48-33.32,92.75-38.4,143.37l424.51-90.24c20.06-44.47,33.31-92.75,38.4-143.37l-424.51,90.24Z'/><path d='M1085.73,895.8c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.33v-135.2l292.27-62.11c20.06-44.47,33.32-92.75,38.4-143.37l-330.68,70.27V66.13c-50.67,28.45-95.67,66.32-132.25,110.99v403.35l-132.25,28.11V0c-50.67,28.44-95.67,66.32-132.25,110.99v525.69l-295.91,62.88c-20.06,44.47-33.33,92.75-38.42,143.37l334.33-71.05v170.26l-358.3,76.14c-20.06,44.47-33.32,92.75-38.4,143.37l375.04-79.7c30.53-6.35,56.77-24.4,73.83-49.24l68.78-101.97v-.02c7.14-10.55,11.3-23.27,11.3-36.97v-149.98l132.25-28.11v270.4l424.53-90.28Z'/></svg>") + '")';
   var CSS = [
     '.hkm-on .blog-title{display:none!important}.hkm-on .blog-text{margin-top:8px!important}',
     '.hkm{direction:rtl;color:' + C.ink + ';max-width:1440px;margin:0 auto;-webkit-font-smoothing:antialiased;overflow-x:clip}',
@@ -238,7 +238,7 @@
     '.hkm-tipbox .hkm-now,.hkm-sheet .qd .hkm-sib .it .hkm-now,.hkm-sib .it .hkm-now{font-size:16px;line-height:20px}.hkm-tipbox .hkm-was{font-size:12px}.hkm-tipbox .hkm-off{height:18px;line-height:18px;font-size:11px;padding:0 7px}',
     '.hkm-sheet .qd .hkm-now{font-size:26px;line-height:30px}.hkm-sheet .qd .hkm-was{font-size:15px;line-height:20px}.hkm-sheet .qd .hkm-off{height:24px;line-height:24px;font-size:13px;padding:0 10px}',
     '@media (min-width:900px){.hkm-sheet .qd .hkm-now{font-size:28px;line-height:32px}}',
-    '@container (max-width:230px){.hkm-it .hkm-was{display:none}.hkm-it .hkm-off .l{display:none}}',
+    '@container (max-width:230px){.hkm-it .hkm-pr{flex-wrap:wrap;gap:2px 6px}.hkm-it .hkm-off .l{display:none}}',   // narrow cards keep the old price: before / after / % (wraps if needed)
     '.hkm-lstd .tt b{font-size:20px;line-height:24px}.hkm-lstd .tt .hkm-now{color:var(--hk-ink)}',
     // cards (items 3, 6, 9): image + name / price / action, heart on the image, whole card opens the quick view
     '.hkm-it{container-type:inline-size;position:relative;padding:12px;gap:12px;border:1px solid var(--hk-line);border-radius:var(--hk-r-m)}.hkm-qv{cursor:pointer}',
