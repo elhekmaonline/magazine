@@ -463,64 +463,6 @@
    ]
   },
   {
-   "id": "p3-11",
-   "page": 3,
-   "box": [
-    10,
-    35,
-    62,
-    62
-   ],
-   "kind": "product",
-   "title": "باقة ترطيب يعيد النضارة (فرمونا + بي بي لاب كولاجين + سيليماكس + كي سيكريت)",
-   "price": 258,
-   "old": 346.99,
-   "url": "https://elhekmaonline.com/products/باقة-سيليماكس-كريم-معزز-للبشرة-بالريتينال-كي-سيكريت-سيول-1988-سيروم-ريتينال-بالجينسنج-بى-بى-لاب-كولاجين-بحرى-لمقاومة-التجاعيد-فرمونا-فوم-منظف-بهيالورنيك-لجميع-البشرة",
-   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/018d33bc-5ec7-4927-8a24-591e73b48e62.jpg",
-   "pid": "c7acc1fc-9315-4279-8c05-bdc48a301d73",
-   "bundle": true,
-   "comps": [
-    {
-     "name": "فرمونا فوم منظف بهيالورنيك لجميع البشرة 150 مل",
-     "qty": 1,
-     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/bc228928-4a22-4654-b188-45406df4b173.jpg"
-    },
-    {
-     "name": "بى بى لاب كولاجين بحرى لمقاومة التجاعيد 30 كيس",
-     "qty": 1,
-     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/c92360ec-2222-46c3-97dc-4c286f92fde5.webp"
-    },
-    {
-     "name": "كي سيكريت سيول 1988 سيروم ريتينال بالجينسنج 30 مل",
-     "qty": 1,
-     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/4da4f02a-28e0-4bd3-8326-c95012754fad.webp"
-    },
-    {
-     "name": "سيليماكس كريم معزز للبشرة بالريتينال 15 مل",
-     "qty": 1,
-     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/6960881a-7b9f-4232-880d-7edc612e60c9.jpg"
-    }
-   ],
-   "kw": "باقة ترطيب يعيد النضارة فرمونا بي لاب كولاجين سيليماكس كي سيكريت فوم منظف بهيالورنيك بى سيول 1988 كريم معزز للبشرة bundle fermona hyaluronic cleansing foam bb lab marine collagen k secret seoul retinal cellimax boosting cream لجميع البشرة 150 مل for all skin types 150ml بحرى لمقاومة التجاعيد 30 كيس wrinkle resistance sachets سيروم ريتينال بالجينسنج serum with ginseng 30ml بالريتينال 15 15ml celimax k-secret ki farmona bblab غسول cleanser face wash سيرم ampoule أمبولة مرطب moisturizer ريتينول retinol هيالورونيك",
-   "price_box": [
-    42.5,
-    34.03,
-    53.75,
-    40.24
-   ],
-   "price_circle": [
-    47.94,
-    37.46,
-    13.5
-   ],
-   "price_bg": "#ee148c",
-   "dot": "bl",
-   "dot_at": [
-    8.5,
-    62
-   ]
-  },
-  {
    "id": "p3-12",
    "page": 3,
    "box": [
@@ -624,64 +566,6 @@
    "dot_at": [
     52.5,
     92
-   ]
-  },
-  {
-   "id": "p4-14",
-   "page": 4,
-   "box": [
-    36,
-    5,
-    86,
-    28
-   ],
-   "kind": "product",
-   "title": "مجموعة الكثافة (كارسيل + دازي زيت وشامبو الأرجان + فرشاة)",
-   "price": 165,
-   "old": 207.89,
-   "url": "https://elhekmaonline.com/products/باقة-كارسيل-ماسك-الشعر-بالكولاجين-والمكا-دازي-شامبو-الارجان-دازي-زيت-الشعر-الطبيعي-لتطويل-الشعر-فرشة-شامبو-سيليكون-لتدليك-فروة-الرأس",
-   "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/b3260775-e748-4ea7-96bf-86b4ece620ab.jpg",
-   "pid": "c888d9e4-db4a-45be-97a8-200c09a0a0b7",
-   "bundle": true,
-   "comps": [
-    {
-     "name": "دازي زيت الشعر الطبيعي لتطويل الشعر 160 مل",
-     "qty": 1,
-     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/f790e111-92f2-427f-8db5-76187cee224b.png"
-    },
-    {
-     "name": "فرشة شامبو سيليكون لتدليك فروة الرأس",
-     "qty": 1,
-     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/60e7af93-b8be-4aa6-ba85-803c41c7c62d.png"
-    },
-    {
-     "name": "كارسيل ماسك الشعر بالكولاجين والمكا 500 مل",
-     "qty": 1,
-     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/dd58df7f-0a91-4a23-820f-8b37f327250c.jpg"
-    },
-    {
-     "name": "دازي شامبو الارجان 500 مل",
-     "qty": 1,
-     "img": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/d9fe4991-995b-444c-8f22-604da0a2fa44/756fbe33-7646-46dd-8c5d-4e2ccb6733e0.jpg"
-    }
-   ],
-   "kw": "مجموعة الكثافة كارسيل دازي زيت وشامبو الأرجان فرشاة باقة الشعر الطبيعي فرشة شامبو سيليكون لتدليك ماسك بالكولاجين الارجان bundle dazy hair growth oil silicone shampoo brush for scalp karsil mask with collagen argan لتطويل 160 مل 160ml فروة الرأس massage والمكا 500 500ml karseell كولاجين",
-   "price_box": [
-    46.5,
-    5.93,
-    60.25,
-    13.96
-   ],
-   "price_circle": [
-    53.56,
-    10.22,
-    16.8
-   ],
-   "price_bg": "#ed5c9f",
-   "dot": "bl",
-   "dot_at": [
-    31.5,
-    23.5
    ]
   },
   {
